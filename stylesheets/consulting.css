@@ -40,12 +40,21 @@ body.join.consult main {
 }
 
 .consult-lede {
-  max-width: 28rem;
-  margin: 1.6rem 0 0;
+  max-width: 36rem;
+  margin: 0.55rem 0 0;
   color: var(--body);
   font-size: clamp(1.15rem, 2vw, 1.45rem);
   font-weight: 400;
   line-height: 1.4;
+}
+
+.consult-lede:first-of-type {
+  margin-top: 1.6rem;
+}
+
+.consult-lede span {
+  color: var(--gray-400);
+  margin-right: 0.45rem;
 }
 
 .consult-aim {
