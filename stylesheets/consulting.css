@@ -26,30 +26,43 @@ body.join.consult main {
   display: none;
 }
 
-.consult-hero h1 {
-  position: relative;
-  margin: 0;
-  color: var(--ink);
-  font-size: clamp(4.6rem, 16vw, 9.2rem);
+.consult-hero {
+  --title-size: clamp(4.6rem, 16vw, 9.2rem);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 0.04em;
+  align-items: start;
+}
+
+.consult-slash {
+  color: var(--coral);
+  font-size: var(--title-size);
   font-weight: 700;
   letter-spacing: -0.065em;
   line-height: 0.84;
 }
 
-.consult-hero h1 span {
-  position: absolute;
-  right: 100%;
-  padding-right: 0.04em;
-  color: var(--coral);
+.consult-titleblock {
+  min-width: 0;
 }
 
 .consult-lede {
   max-width: 36rem;
   margin: 0.55rem 0 0;
+  padding-left: calc(var(--title-size) * 0.06);
   color: var(--body);
-  font-size: clamp(1.3rem, 2.2vw, 1.6rem);
+  font-size: clamp(1.225rem, 2.1vw, 1.525rem);
   font-weight: 400;
   line-height: 1.4;
+}
+
+.consult-hero h1 {
+  margin: 0;
+  color: var(--ink);
+  font-size: var(--title-size);
+  font-weight: 700;
+  letter-spacing: -0.065em;
+  line-height: 0.84;
 }
 
 .consult-lede:first-of-type {
