@@ -101,13 +101,27 @@ body.join.consult main {
 
 .consult-boxes li {
   margin: 0;
-  padding: 1.5rem 1.15rem;
-  background: var(--gray-700);
+  padding: 2.6rem 1.25rem 1.5rem;
+  background: transparent;
+  border: 1px solid var(--gray-100);
+  border-radius: 8px;
   color: var(--gray-100);
+}
+
+.consult-box-title {
+  margin: 0;
   font-size: 1.2rem;
   font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1.25;
+}
+
+.consult-boxes li p + p {
+  margin: 0.85rem 0 0;
+  color: var(--gray-300);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.45;
 }
 
 .consult-boxes span {
