@@ -83,11 +83,11 @@ body.join.consult main {
 .consult-aim-line {
   margin: 0;
   color: var(--gray-100);
-  font-size: clamp(2.8rem, 7.5vw, 5.2rem);
+  font-size: clamp(3rem, 7.6vw, 5.4rem);
   font-weight: 700;
   letter-spacing: -0.045em;
   line-height: 1.02;
-  text-align: right;
+  text-align: left;
 }
 
 .consult-points {
@@ -100,7 +100,7 @@ body.join.consult main {
   margin: 0;
   color: var(--gray-100);
   font-size: 1.35rem;
-  font-weight: 700;
+  font-weight: 400;
   letter-spacing: -0.02em;
   line-height: 1.3;
 }
@@ -112,6 +112,7 @@ body.join.consult main {
 .consult-points span {
   color: var(--coral);
   margin-right: 0.4rem;
+  font-weight: 700;
 }
 
 .consult-work {
