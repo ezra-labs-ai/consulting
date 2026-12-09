@@ -27,6 +27,7 @@ body.join.consult main {
 }
 
 .consult-hero h1 {
+  position: relative;
   margin: 0;
   color: var(--ink);
   font-size: clamp(4.6rem, 16vw, 9.2rem);
@@ -36,6 +37,9 @@ body.join.consult main {
 }
 
 .consult-hero h1 span {
+  position: absolute;
+  right: 100%;
+  padding-right: 0.04em;
   color: var(--coral);
 }
 
@@ -43,18 +47,13 @@ body.join.consult main {
   max-width: 36rem;
   margin: 0.55rem 0 0;
   color: var(--body);
-  font-size: clamp(1.15rem, 2vw, 1.45rem);
+  font-size: clamp(1.3rem, 2.2vw, 1.6rem);
   font-weight: 400;
   line-height: 1.4;
 }
 
 .consult-lede:first-of-type {
   margin-top: 1.6rem;
-}
-
-.consult-lede span {
-  color: var(--gray-400);
-  margin-right: 0.45rem;
 }
 
 .consult-aim {
