@@ -11,8 +11,8 @@ body.join.consult main {
 
 .consult-aim {
   width: 100%;
-  margin: 72px 0 0;
-  padding: 76px 0 84px;
+  margin: 40px 0 0;
+  padding: 40px 0 48px;
   background: var(--gray-900);
   color: var(--gray-100);
 }
@@ -70,8 +70,8 @@ body.join.consult main {
 }
 
 .consult-aim {
-  margin: 72px 0 0;
-  padding: 76px 0 84px;
+  margin: 40px 0 0;
+  padding: 40px 0 48px;
   background: var(--gray-900);
   color: var(--gray-100);
 }
@@ -94,14 +94,14 @@ body.join.consult main {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 1.25rem;
-  margin: 2.5rem 0 0;
+  margin: 1.75rem 0 0;
   padding: 0;
   list-style: none;
 }
 
 .consult-boxes li {
   margin: 0;
-  padding: 2.6rem 1.25rem 1.5rem;
+  padding: 1rem 1.15rem 1.15rem;
   background: transparent;
   border: 1px solid var(--gray-100);
   border-radius: 8px;
@@ -117,9 +117,9 @@ body.join.consult main {
 }
 
 .consult-boxes li p + p {
-  margin: 0.85rem 0 0;
+  margin: 0.7rem 0 0;
   color: var(--gray-300);
-  font-size: 1rem;
+  font-size: 1.15rem;
   font-weight: 400;
   line-height: 1.45;
 }
