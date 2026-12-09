@@ -1,10 +1,20 @@
 /* Consulting. Letterbox, paper, charcoal, coral as a mark. */
 
-body.consult main {
+body.join.consult main {
   display: block;
-  place-items: unset;
   width: 100%;
+  max-width: none;
+  justify-items: stretch;
+  align-items: stretch;
   padding: calc(var(--header-h) + 64px) 0 88px;
+}
+
+.consult-aim {
+  width: 100%;
+  margin: 72px 0 0;
+  padding: 76px 0 84px;
+  background: var(--gray-900);
+  color: var(--gray-100);
 }
 
 .consult-wrap {
