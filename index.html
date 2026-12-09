@@ -74,8 +74,22 @@
         <h2 class="consult-faq-title"><span aria-hidden="true">/</span>FAQ</h2>
         <span class="consult-slash consult-slash--ghost" aria-hidden="true">/</span>
         <ul class="consult-points consult-faq-list">
-          <li>Who is it for? Small businesses, anywhere.</li>
-          <li>What comes first? Your system.</li>
+          <li>
+            <button type="button" aria-expanded="false">
+              <span class="consult-faq-q">Q.</span> Who is it for?
+            </button>
+            <p class="consult-faq-a" hidden>
+              <span class="consult-faq-q">A.</span> Small businesses, anywhere.
+            </p>
+          </li>
+          <li>
+            <button type="button" aria-expanded="false">
+              <span class="consult-faq-q">Q.</span> What comes first?
+            </button>
+            <p class="consult-faq-a" hidden>
+              <span class="consult-faq-q">A.</span> Your system.
+            </p>
+          </li>
         </ul>
       </div>
     </section>
@@ -95,6 +109,15 @@
 
   <script>
     document.getElementById("y").textContent = String(new Date().getFullYear());
+    document.querySelectorAll(".consult-faq-list button").forEach(function (button) {
+      button.addEventListener("click", function () {
+        var answer = button.parentElement.querySelector(".consult-faq-a");
+        var open = button.getAttribute("aria-expanded") === "true";
+        button.setAttribute("aria-expanded", open ? "false" : "true");
+        if (open) answer.setAttribute("hidden", "");
+        else answer.removeAttribute("hidden");
+      });
+    });
   </script>
 </body>
 </html>
