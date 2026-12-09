@@ -15,8 +15,8 @@ body.join.consult main {
   width: 100%;
   margin: 40px 0 0;
   padding: 40px 0 48px;
-  background: var(--coral);
-  color: #141414;
+  background: var(--gray-900);
+  color: #fff;
 }
 
 .consult-wrap {
@@ -74,8 +74,8 @@ body.join.consult main {
 .consult-aim {
   margin: 40px 0 0;
   padding: 40px 0 48px;
-  background: var(--coral);
-  color: #141414;
+  background: var(--gray-900);
+  color: #fff;
 }
 
 .consult-aim .consult-kicker {
@@ -90,9 +90,11 @@ body.join.consult main {
 }
 
 .consult-aim-line {
-  grid-column: 1 / -1;
+  grid-column: 2;
+  grid-row: 1;
   margin: 0 0 1.4rem;
-  color: #141414;
+  padding-left: calc(var(--title-size) * 0.06);
+  color: #fff;
   font-size: clamp(3rem, 7.6vw, 5.4rem);
   font-weight: 700;
   letter-spacing: -0.045em;
@@ -102,7 +104,7 @@ body.join.consult main {
 
 .consult-slash--ghost {
   grid-column: 1;
-  grid-row: 2;
+  grid-row: 1 / span 2;
   width: max-content;
   height: 0;
   overflow: hidden;
@@ -120,7 +122,7 @@ body.join.consult main {
 
 .consult-points li {
   margin: 0;
-  color: #141414;
+  color: #fff;
   font-size: 1.35rem;
   font-weight: 400;
   letter-spacing: -0.02em;
@@ -132,7 +134,7 @@ body.join.consult main {
 }
 
 .consult-points span {
-  color: #d9d9d9;
+  color: var(--gray-600);
   margin-right: 0.4rem;
   font-weight: 700;
 }
