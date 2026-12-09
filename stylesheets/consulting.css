@@ -80,29 +80,39 @@ body.join.consult main {
   color: var(--gray-400);
 }
 
-.consult-aim ul {
+.consult-aim-line {
   margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.consult-aim li {
+  color: var(--gray-100);
   font-size: clamp(2.1rem, 6vw, 4.1rem);
   font-weight: 700;
   letter-spacing: -0.045em;
   line-height: 1.02;
+  text-align: center;
 }
 
-.consult-aim li + li {
-  margin-top: 0.12em;
+.consult-boxes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+  margin: 2.5rem 0 0;
+  padding: 0;
+  list-style: none;
 }
 
-.consult-aim p {
-  max-width: 26rem;
-  margin: 1.8rem 0 0;
-  color: var(--gray-400);
-  font-size: 1.05rem;
-  line-height: 1.5;
+.consult-boxes li {
+  margin: 0;
+  padding: 1.5rem 1.15rem;
+  background: var(--gray-700);
+  color: var(--gray-100);
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.consult-boxes span {
+  color: var(--coral);
+  margin-right: 0.4rem;
 }
 
 .consult-work {
@@ -183,9 +193,14 @@ body.consult .nav__consult:hover {
 }
 
 @media (max-width: 720px) {
-  .consult-steps {
+  .consult-steps,
+  .consult-boxes {
     grid-template-columns: 1fr;
     gap: 40px;
+  }
+
+  .consult-boxes {
+    gap: 0.85rem;
   }
 
   .consult-aim,
