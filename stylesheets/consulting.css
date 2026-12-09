@@ -133,10 +133,14 @@ body.join.consult main {
   margin-top: 0.85rem;
 }
 
-.consult-points span {
+.consult-points:not(.consult-faq-list) span {
   color: var(--gray-600);
   margin-right: 0.4rem;
   font-weight: 700;
+}
+
+.consult-faq-list .consult-faq-a .consult-faq-q {
+  color: #e85a4a;
 }
 
 .consult-work {
