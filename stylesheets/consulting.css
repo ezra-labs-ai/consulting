@@ -1,4 +1,6 @@
-/* Consulting. Letterbox, paper, charcoal, coral as a mark. */
+body.consult {
+  --title-size: clamp(4.6rem, 16vw, 9.2rem);
+}
 
 body.join.consult main {
   display: block;
@@ -13,8 +15,8 @@ body.join.consult main {
   width: 100%;
   margin: 40px 0 0;
   padding: 40px 0 48px;
-  background: var(--gray-900);
-  color: var(--gray-100);
+  background: var(--coral);
+  color: #141414;
 }
 
 .consult-wrap {
@@ -50,7 +52,7 @@ body.join.consult main {
   max-width: 36rem;
   margin: 0.55rem 0 0;
   padding-left: calc(var(--title-size) * 0.06);
-  color: var(--body);
+  color: #141414;
   font-size: clamp(1.225rem, 2.1vw, 1.525rem);
   font-weight: 400;
   line-height: 1.4;
@@ -72,17 +74,25 @@ body.join.consult main {
 .consult-aim {
   margin: 40px 0 0;
   padding: 40px 0 48px;
-  background: var(--gray-900);
-  color: var(--gray-100);
+  background: var(--coral);
+  color: #141414;
 }
 
 .consult-aim .consult-kicker {
   color: var(--gray-400);
 }
 
+.consult-align {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 0.04em;
+  align-items: start;
+}
+
 .consult-aim-line {
-  margin: 0;
-  color: var(--gray-100);
+  grid-column: 1 / -1;
+  margin: 0 0 1.4rem;
+  color: #141414;
   font-size: clamp(3rem, 7.6vw, 5.4rem);
   font-weight: 700;
   letter-spacing: -0.045em;
@@ -90,15 +100,27 @@ body.join.consult main {
   text-align: left;
 }
 
+.consult-slash--ghost {
+  grid-column: 1;
+  grid-row: 2;
+  width: max-content;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  line-height: 0;
+}
+
 .consult-points {
-  margin: 2rem 0 0;
-  padding: 0;
+  grid-column: 2;
+  grid-row: 2;
+  margin: 0;
+  padding: 0 0 0 calc(var(--title-size) * 0.06);
   list-style: none;
 }
 
 .consult-points li {
   margin: 0;
-  color: var(--gray-100);
+  color: #141414;
   font-size: 1.35rem;
   font-weight: 400;
   letter-spacing: -0.02em;
@@ -110,7 +132,7 @@ body.join.consult main {
 }
 
 .consult-points span {
-  color: var(--coral);
+  color: #d9d9d9;
   margin-right: 0.4rem;
   font-weight: 700;
 }
@@ -154,7 +176,7 @@ body.join.consult main {
 .consult-note p,
 .consult-close p {
   margin: 0;
-  color: var(--body);
+  color: #141414;
   font-size: 1.02rem;
   line-height: 1.55;
 }
