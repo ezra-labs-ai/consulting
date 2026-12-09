@@ -421,6 +421,20 @@ p {
   color: var(--gray-300);
 }
 
+.site-header .nav__consult {
+  color: var(--gray-300);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.site-header .nav__consult:hover {
+  color: var(--coral);
+}
+
 .site-header .nav__links a {
   color: var(--gray-300);
 }
