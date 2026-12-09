@@ -423,8 +423,8 @@ p {
 
 .site-header .nav__consult {
   color: var(--gray-300);
-  font-family: var(--font-mono);
-  font-size: 11px;
+  font-family: var(--font-sans);
+  font-size: 14px;
   font-weight: 500;
   letter-spacing: 0.04em;
   text-transform: uppercase;
