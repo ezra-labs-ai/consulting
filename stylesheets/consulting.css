@@ -155,7 +155,7 @@ body.join.consult main {
 }
 
 .consult-points:not(.consult-faq-list) span {
-  color: var(--gray-600);
+  color: var(--coral);
   margin-right: 0.4rem;
   font-weight: 700;
 }
