@@ -183,9 +183,37 @@ body.join.consult main {
   line-height: 1.55;
 }
 
-.consult-note,
-.consult-close {
-  padding-top: 72px;
+.consult-faq {
+  margin-top: 72px;
+  padding: 48px 0 56px;
+  background: #141414;
+  color: #fff;
+}
+
+.consult-faq-title {
+  grid-column: 2;
+  grid-row: 1;
+  margin: 0 0 1.25rem;
+  padding-left: calc(var(--title-size) * 0.06);
+  color: #fff;
+  font-size: clamp(2.6rem, 6vw, 4rem);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1;
+}
+
+.consult-faq-title span {
+  color: var(--coral);
+  margin-right: 0.12em;
+}
+
+.consult-faq-list {
+  grid-column: 2;
+  grid-row: 2;
+}
+
+.consult-faq-list span {
+  color: var(--coral);
 }
 
 .consult-close p + p {
