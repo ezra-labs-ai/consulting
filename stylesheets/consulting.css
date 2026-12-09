@@ -28,7 +28,7 @@ body.join.consult main {
 
 .consult-hero h1 {
   margin: 0;
-  color: var(--gray-800);
+  color: var(--ink);
   font-size: clamp(4.6rem, 16vw, 9.2rem);
   font-weight: 700;
   letter-spacing: -0.065em;
@@ -36,11 +36,6 @@ body.join.consult main {
 }
 
 .consult-hero h1 span {
-  color: var(--gray-500);
-}
-
-.consult-hero h1:hover,
-.consult-hero h1:hover span {
   color: var(--coral);
 }
 
@@ -106,9 +101,14 @@ body.join.consult main {
   max-width: 34ch;
 }
 
-.consult-steps h2 span {
-  color: var(--gray-500);
+.consult-steps h2 .consult-mark {
+  color: var(--coral);
   margin-right: 0.12em;
+}
+
+.consult-steps h2 .consult-num {
+  color: var(--gray-500);
+  margin-right: 0.28em;
 }
 
 .consult-steps h2 {
