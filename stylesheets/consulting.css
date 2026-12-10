@@ -59,9 +59,10 @@ body.join.consult main {
 
 .consult-slash {
   color: var(--coral);
+  font-family: "Faculty Glyphic", "IBM Plex Sans", sans-serif;
   font-size: var(--title-size);
-  font-weight: 700;
-  letter-spacing: -0.065em;
+  font-weight: 400;
+  letter-spacing: -0.02em;
   line-height: 0.84;
 }
 
@@ -82,9 +83,10 @@ body.join.consult main {
 .consult-hero h1 {
   margin: 0;
   color: var(--ink);
+  font-family: "Faculty Glyphic", "IBM Plex Sans", sans-serif;
   font-size: var(--title-size);
-  font-weight: 700;
-  letter-spacing: -0.065em;
+  font-weight: 400;
+  letter-spacing: -0.02em;
   line-height: 0.84;
 }
 
@@ -116,9 +118,10 @@ body.join.consult main {
   margin: 0 0 1.4rem;
   padding-left: calc(var(--title-size) * 0.06);
   color: #fff;
+  font-family: "Faculty Glyphic", "IBM Plex Sans", sans-serif;
   font-size: clamp(3rem, 7.6vw, 5.4rem);
-  font-weight: 700;
-  letter-spacing: -0.045em;
+  font-weight: 400;
+  letter-spacing: -0.02em;
   line-height: 1.02;
   text-align: left;
 }
@@ -188,14 +191,17 @@ body.join.consult main {
 
 .consult-steps h2 .consult-num {
   color: var(--gray-500);
+  font-family: var(--font-sans);
+  font-weight: 500;
   margin-right: 0.28em;
 }
 
 .consult-steps h2 {
   margin: 0.35rem 0 0.45rem;
+  font-family: "Faculty Glyphic", "IBM Plex Sans", sans-serif;
   font-size: clamp(1.7rem, 3vw, 2.2rem);
-  font-weight: 700;
-  letter-spacing: -0.035em;
+  font-weight: 400;
+  letter-spacing: -0.02em;
   line-height: 1.05;
 }
 
@@ -221,9 +227,10 @@ body.join.consult main {
   margin: 0 0 1.25rem;
   padding-left: calc(var(--title-size) * 0.06);
   color: #fff;
+  font-family: "Faculty Glyphic", "IBM Plex Sans", sans-serif;
   font-size: clamp(2.6rem, 6vw, 4rem);
-  font-weight: 700;
-  letter-spacing: -0.045em;
+  font-weight: 400;
+  letter-spacing: -0.02em;
   line-height: 1;
 }
 
