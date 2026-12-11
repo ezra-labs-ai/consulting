@@ -1,5 +1,33 @@
 /* Consulting — Goldman display, Source Sans 3 text, Ezra palette */
 
+/* One-scroll consulting: never trap sections inside main overflow (letterbox join layout). */
+html:has(body.join.consult) {
+  overflow: auto;
+  height: auto;
+}
+
+body.join.consult.letterbox {
+  overflow: visible;
+  height: auto;
+  min-height: 100dvh;
+  background: var(--gray-100);
+}
+
+body.join.consult.letterbox main {
+  overflow: visible;
+  min-height: 0;
+  flex: 1 0 auto;
+  padding-bottom: 64px;
+}
+
+body.join.consult.letterbox .site-footer.site-footer--minimal {
+  position: relative;
+  flex-shrink: 0;
+  height: auto;
+  min-height: var(--letterbox-h);
+  padding: 14px 0;
+}
+
 body.consult {
   --font-display: "Goldman", "Cabin", system-ui, sans-serif;
   --font-sans: "Source Sans 3", "Cabin", system-ui, -apple-system, sans-serif;
@@ -109,7 +137,7 @@ body.join.consult main {
   margin-top: 1.75rem;
   padding-top: 1.25rem;
   border-top: 3px solid var(--gray-900);
-  max-width: 36ch;
+  max-width: 54ch;
 }
 
 .consult-lede {
@@ -184,7 +212,7 @@ body.join.consult main {
 
 /* ---- steps ---- */
 .consult-work {
-  padding: clamp(64px, 10vh, 96px) 0 clamp(32px, 5vh, 48px);
+  padding: clamp(48px, 7vh, 72px) 0 clamp(24px, 4vh, 40px);
 }
 
 .consult-steps {
@@ -243,7 +271,7 @@ body.join.consult main {
 /* ---- FAQ ---- */
 .consult-faq {
   margin-top: 0;
-  padding: clamp(48px, 7vh, 64px) 0 clamp(56px, 8vh, 80px);
+  padding: clamp(40px, 6vh, 56px) 0 clamp(48px, 6vh, 64px);
   background: #141414;
   color: #fff;
 }

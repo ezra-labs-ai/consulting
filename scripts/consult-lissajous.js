@@ -17,8 +17,7 @@
       a: 5,
       b: 4,
       d: Math.PI / 2,
-      scaleX: 0.38,
-      scaleY: 0.28,
+      scale: 0.34,
       color: "rgba(38, 38, 38, 0.09)",
       width: 1.25,
     },
@@ -44,8 +43,7 @@
     var tMax = (2 * Math.PI * c.b) / g;
     var cx = w * 0.62;
     var cy = h * 0.42;
-    var scaleX = w * c.scaleX;
-    var scaleY = h * c.scaleY;
+    var amp = Math.min(w, h) * c.scale;
     var samples = 1000;
     var i;
     var t;
@@ -55,8 +53,8 @@
     ctx.beginPath();
     for (i = 0; i <= samples; i++) {
       t = (i / samples) * tMax;
-      x = cx + scaleX * Math.sin(c.a * t + c.d + phase);
-      y = cy + scaleY * Math.sin(c.b * t + phase * 0.5);
+      x = cx + amp * Math.sin(c.a * t + c.d + phase);
+      y = cy + amp * Math.sin(c.b * t + phase * 0.5);
       if (i === 0) ctx.moveTo(x, y);
       else ctx.lineTo(x, y);
     }
