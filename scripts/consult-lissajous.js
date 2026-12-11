@@ -10,6 +10,7 @@
   var running = false;
   var start = null;
   var raf = null;
+  var phase = 0;
 
   /* x = sin(a·t + δ), y = sin(b·t) — same family as ezralabsai.dev hero */
   var curves = [

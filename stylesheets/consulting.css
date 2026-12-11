@@ -270,7 +270,7 @@ body.consult .site-footer .wrap {
 .consult-steps h2 .consult-num {
   display: block;
   margin-bottom: 0.35rem;
-  color: var(--gray-500);
+  color: var(--gray-700);
   font-family: var(--font-mono);
   font-size: 0.75rem;
   font-weight: 500;
