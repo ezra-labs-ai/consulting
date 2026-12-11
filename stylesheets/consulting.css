@@ -59,10 +59,10 @@ body.join.consult main {
 
 .consult-slash {
   color: var(--coral);
-  font-family: "Archivo Black", "IBM Plex Sans", sans-serif;
+  font-family: "Geist Pixel", "Cabin", sans-serif;
   font-size: var(--title-size);
   font-weight: 400;
-  letter-spacing: -0.02em;
+  letter-spacing: 0;
   line-height: 0.84;
 }
 
@@ -83,7 +83,7 @@ body.join.consult main {
 .consult-hero h1 {
   margin: 0;
   color: var(--ink);
-  font-family: "Special Elite", "IBM Plex Sans", sans-serif;
+  font-family: "Geist Pixel", "Cabin", sans-serif;
   font-size: var(--title-size);
   font-weight: 400;
   letter-spacing: 0;
@@ -118,7 +118,7 @@ body.join.consult main {
   margin: 0 0 1.4rem;
   padding-left: calc(var(--title-size) * 0.06);
   color: #fff;
-  font-family: "Special Elite", "IBM Plex Sans", sans-serif;
+  font-family: "Geist Pixel", "Cabin", sans-serif;
   font-size: clamp(2.2rem, 5vw, 3.6rem);
   font-weight: 400;
   letter-spacing: 0;
@@ -224,7 +224,7 @@ body.join.consult main {
   margin: 0 0 1.25rem;
   padding-left: calc(var(--title-size) * 0.06);
   color: #fff;
-  font-family: "Special Elite", "IBM Plex Sans", sans-serif;
+  font-family: "Geist Pixel", "Cabin", sans-serif;
   font-size: clamp(2.6rem, 6vw, 4rem);
   font-weight: 400;
   letter-spacing: 0;
@@ -233,7 +233,7 @@ body.join.consult main {
 
 .consult-faq-title span {
   color: var(--coral);
-  font-family: "Archivo Black", "IBM Plex Sans", sans-serif;
+  font-family: "Geist Pixel", "Cabin", sans-serif;
   margin-right: 0.12em;
 }
 
