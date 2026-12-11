@@ -8,10 +8,10 @@
   <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
   <link rel="icon" href="assets/favi-dark.svg" type="image/svg+xml" />
   <link rel="icon" href="assets/favi-dark.png" type="image/png" sizes="32x32" />
-  <link rel="stylesheet" href="stylesheets/fonts.css?v=7" />
+  <link rel="stylesheet" href="stylesheets/fonts.css?v=8" />
   <link rel="stylesheet" href="stylesheets/ezra.css?v=2" />
   <link rel="stylesheet" href="stylesheets/join.css" />
-  <link rel="stylesheet" href="stylesheets/consulting.css?v=14" />
+  <link rel="stylesheet" href="stylesheets/consulting.css?v=15" />
   <link rel="alternate" type="text/plain" href="https://ezralabsai.dev/llms.txt" title="LLM brief" />
   <link rel="llms-txt" type="text/plain" href="https://ezralabsai.dev/llms.txt" title="LLM brief" />
 </head>
@@ -31,22 +31,23 @@
 
   <main>
     <section class="consult-hero consult-wrap">
-      <span class="consult-slash" aria-hidden="true">/</span>
-      <div class="consult-titleblock">
+      <canvas class="consult-lissajous" aria-hidden="true"></canvas>
+      <div class="consult-hero__inner">
         <h1>Consulting</h1>
-        <p class="consult-lede">The consulting branch of Ezra Labs AI</p>
-        <p class="consult-lede">Based in Houston</p>
-        <p class="consult-lede">Small businesses, anywhere</p>
+        <div class="consult-lede-block">
+          <p class="consult-lede">The consulting branch of Ezra Labs AI</p>
+          <p class="consult-lede">Based in Houston</p>
+          <p class="consult-lede">Small businesses, anywhere</p>
+        </div>
       </div>
     </section>
 
     <section class="consult-aim" aria-label="The aim">
-      <div class="consult-wrap consult-align">
-        <p class="consult-aim-line">Minimally Invasive.</p>
-        <span class="consult-slash consult-slash--ghost" aria-hidden="true">/</span>
+      <div class="consult-wrap">
+        <h2 class="consult-aim-line">Minimally Invasive.</h2>
         <ul class="consult-points">
-          <li><span aria-hidden="true">/</span>Puts your system first</li>
-          <li><span aria-hidden="true">/</span>Approachable tools, based on the work you and your team actually do</li>
+          <li>Puts your system first</li>
+          <li>Approachable tools, based on the work you and your team actually do</li>
         </ul>
       </div>
     </section>
@@ -54,28 +55,27 @@
     <section class="consult-work consult-wrap" aria-label="The work">
       <ol class="consult-steps">
         <li>
-          <h2><span class="consult-mark" aria-hidden="true">/</span><span class="consult-num">01</span>Talk</h2>
+          <h2><span class="consult-num">01</span> Talk</h2>
           <p>What you use now, and what is in the way.</p>
         </li>
         <li>
-          <h2><span class="consult-mark" aria-hidden="true">/</span><span class="consult-num">02</span>Look</h2>
+          <h2><span class="consult-num">02</span> Look</h2>
           <p>The tools and the systems already on the floor.</p>
         </li>
         <li>
-          <h2><span class="consult-mark" aria-hidden="true">/</span><span class="consult-num">03</span>Choose</h2>
+          <h2><span class="consult-num">03</span> Choose</h2>
           <p>Work with what is there, or change the system. Your call.</p>
         </li>
         <li>
-          <h2><span class="consult-mark" aria-hidden="true">/</span><span class="consult-num">04</span>Settle</h2>
+          <h2><span class="consult-num">04</span> Settle</h2>
           <p>The people who use it can live with it.</p>
         </li>
       </ol>
     </section>
 
     <section class="consult-faq" aria-label="FAQ">
-      <div class="consult-wrap consult-align">
-        <h2 class="consult-faq-title"><span aria-hidden="true">/</span>FAQ</h2>
-        <span class="consult-slash consult-slash--ghost" aria-hidden="true">/</span>
+      <div class="consult-wrap">
+        <h2 class="consult-faq-title">FAQ</h2>
         <ul class="consult-points consult-faq-list">
           <li>
             <button type="button" aria-expanded="false">
@@ -108,6 +108,7 @@
     </div>
   </footer>
 
+  <script src="scripts/consult-lissajous.js" defer></script>
   <script>
     document.getElementById("y").textContent = String(new Date().getFullYear());
     document.querySelectorAll(".consult-faq-list button").forEach(function (button) {

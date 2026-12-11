@@ -1,26 +1,61 @@
+/* Consulting — Goldman display, Source Sans 3 text, Ezra palette */
+
+body.consult {
+  --font-display: "Goldman", "Cabin", system-ui, sans-serif;
+  --font-sans: "Source Sans 3", "Cabin", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Code", monospace;
+  --title-size: clamp(2.75rem, 10vw, 5.5rem);
+  --step-size: clamp(1.5rem, 2.8vw, 2rem);
+  --ink-on-paper: #141414;
+  --measure: 66ch;
+}
+
+body.consult {
+  background-color: var(--gray-100);
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 23px,
+      rgba(38, 38, 38, 0.028) 23px,
+      rgba(38, 38, 38, 0.028) 24px
+    );
+  color: var(--ink-on-paper);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+/* ---- header / footer nav ---- */
 .site-header .nav__menu {
   display: flex;
   align-items: center;
   gap: 1.25rem;
 }
 
-.site-header .nav__back {
+.site-header .nav__back,
+.site-header .nav__consult {
   color: var(--gray-300);
   font-family: var(--font-sans);
-  font-size: 14px;
-  font-weight: 500;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: none;
   text-decoration: none;
 }
 
-.site-header .nav__back:hover,
-.site-header .nav__back:focus-visible {
+.site-header .nav__consult span {
   color: var(--coral);
+  font-family: var(--font-display);
+  font-weight: 400;
+  margin-right: 0.15em;
 }
 
-body.consult {
-  --title-size: clamp(3.4rem, 11vw, 6.2rem);
+.site-header .nav__back:hover,
+.site-header .nav__back:focus-visible,
+.site-header .nav__consult:hover,
+.site-header .nav__consult:focus-visible {
+  color: #fff;
 }
 
 body.join.consult main {
@@ -29,15 +64,7 @@ body.join.consult main {
   max-width: none;
   justify-items: stretch;
   align-items: stretch;
-  padding: calc(var(--header-h) + 64px) 0 88px;
-}
-
-.consult-aim {
-  width: 100%;
-  margin: 40px 0 0;
-  padding: 40px 0 48px;
-  background: var(--gray-900);
-  color: #fff;
+  padding: calc(var(--header-h) + 48px) 0 calc(var(--letterbox-h) + 64px);
 }
 
 .consult-wrap {
@@ -45,130 +72,119 @@ body.join.consult main {
   margin: 0 auto;
 }
 
-.consult-kicker {
-  display: none;
-}
-
+/* ---- hero ---- */
 .consult-hero {
-  --title-size: clamp(3.4rem, 11vw, 6.2rem);
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  column-gap: 0.04em;
-  align-items: start;
+  position: relative;
+  padding: clamp(32px, 6vh, 72px) 0 clamp(48px, 8vh, 88px);
+  overflow: hidden;
 }
 
-.consult-slash {
-  color: var(--coral);
-  font-family: "Archivo Black", "Cabin", sans-serif;
-  font-size: var(--title-size);
-  font-weight: 400;
-  letter-spacing: -0.02em;
-  line-height: 0.84;
+.consult-lissajous {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
 }
 
-.consult-titleblock {
-  min-width: 0;
-}
-
-.consult-lede {
-  max-width: 36rem;
-  margin: 0.55rem 0 0;
-  padding-left: calc(var(--title-size) * 0.06);
-  color: #141414;
-  font-size: clamp(1.225rem, 2.1vw, 1.525rem);
-  font-weight: 400;
-  line-height: 1.4;
+.consult-hero__inner {
+  position: relative;
+  z-index: 1;
+  max-width: var(--measure);
 }
 
 .consult-hero h1 {
   margin: 0;
-  color: var(--ink);
-  font-family: "Quicksand", "Cabin", sans-serif;
+  color: var(--gray-900);
+  font-family: var(--font-display);
   font-size: var(--title-size);
   font-weight: 700;
-  letter-spacing: 0;
-  line-height: 1;
+  letter-spacing: 0.02em;
+  line-height: 1.08;
+  text-wrap: balance;
 }
 
-.consult-lede:first-of-type {
-  margin-top: 1.6rem;
+.consult-lede-block {
+  margin-top: 1.75rem;
+  padding-top: 1.25rem;
+  border-top: 3px solid var(--gray-900);
+  max-width: 36ch;
 }
 
+.consult-lede {
+  margin: 0;
+  color: var(--ink-on-paper);
+  font-size: clamp(1.0625rem, 1.8vw, 1.25rem);
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.consult-lede + .consult-lede {
+  margin-top: 0.65rem;
+}
+
+/* ---- minimally invasive band ---- */
 .consult-aim {
-  margin: 40px 0 0;
-  padding: 40px 0 48px;
+  width: 100%;
+  margin: 0;
+  padding: clamp(40px, 6vh, 56px) 0;
   background: var(--gray-900);
   color: #fff;
 }
 
-.consult-aim .consult-kicker {
-  color: var(--gray-400);
-}
-
-.consult-align {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  column-gap: 0.04em;
-  align-items: start;
+.consult-aim .consult-wrap {
+  max-width: min(1080px, calc(var(--measure) + 8rem));
 }
 
 .consult-aim-line {
-  grid-column: 2;
-  grid-row: 1;
-  margin: 0 0 1.4rem;
-  padding-left: calc(var(--title-size) * 0.06);
+  margin: 0 0 1.5rem;
+  max-width: 18ch;
   color: #fff;
-  font-family: "Quicksand", "Cabin", sans-serif;
-  font-size: clamp(2.2rem, 5vw, 3.6rem);
+  font-family: var(--font-display);
+  font-size: clamp(1.85rem, 4.5vw, 3rem);
   font-weight: 700;
-  letter-spacing: 0;
-  line-height: 1.02;
-  text-align: left;
-}
-
-.consult-slash--ghost {
-  grid-column: 1;
-  grid-row: 1 / span 2;
-  width: max-content;
-  height: 0;
-  overflow: hidden;
-  visibility: hidden;
-  line-height: 0;
+  letter-spacing: 0.02em;
+  line-height: 1.12;
+  text-wrap: balance;
 }
 
 .consult-points {
-  grid-column: 2;
-  grid-row: 2;
   margin: 0;
-  padding: 0 0 0 calc(var(--title-size) * 0.06);
+  padding: 0;
   list-style: none;
+  max-width: var(--measure);
 }
 
 .consult-points li {
+  position: relative;
   margin: 0;
+  padding-left: 1.35rem;
   color: #fff;
-  font-size: 1.35rem;
+  font-size: clamp(1.0625rem, 1.6vw, 1.25rem);
   font-weight: 400;
-  letter-spacing: -0.02em;
-  line-height: 1.3;
+  line-height: 1.5;
+}
+
+.consult-points li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 0.45rem;
+  height: 0.45rem;
+  background: var(--coral);
+  border-radius: 1px;
+  transform: rotate(45deg);
 }
 
 .consult-points li + li {
-  margin-top: 0.85rem;
+  margin-top: 1rem;
 }
 
-.consult-points:not(.consult-faq-list) span {
-  color: var(--coral);
-  margin-right: 0.4rem;
-  font-weight: 700;
-}
-
-.consult-faq-list .consult-faq-a .consult-faq-q {
-  color: #e85a4a;
-}
-
+/* ---- steps ---- */
 .consult-work {
-  padding: 84px 0 20px;
+  padding: clamp(64px, 10vh, 96px) 0 clamp(32px, 5vh, 48px);
 }
 
 .consult-steps {
@@ -176,109 +192,126 @@ body.join.consult main {
   padding: 0;
   list-style: none;
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 56px 72px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(40px, 6vw, 72px) clamp(32px, 5vw, 56px);
+  counter-reset: consult-step;
 }
 
 .consult-steps li {
-  max-width: 34ch;
+  max-width: 38ch;
+  padding: 0 0 0 clamp(12px, 2vw, 20px);
+  border-left: 2px solid var(--gray-300);
 }
 
-.consult-steps h2 .consult-mark {
-  color: var(--coral);
-  font-family: "Cabin", sans-serif;
-  font-weight: 700;
-  margin-right: 0.12em;
+.consult-steps li:nth-child(2) {
+  margin-top: clamp(12px, 3vw, 28px);
 }
 
-.consult-steps h2 .consult-num {
-  color: var(--gray-500);
-  font-family: "Cabin", sans-serif;
-  font-weight: 500;
-  margin-right: 0.28em;
+.consult-steps li:nth-child(4) {
+  margin-top: clamp(8px, 2vw, 20px);
 }
 
 .consult-steps h2 {
-  margin: 0.35rem 0 0.45rem;
-  font-family: "Quicksand", "Cabin", sans-serif;
-  font-size: clamp(1.7rem, 3vw, 2.2rem);
+  margin: 0 0 0.6rem;
+  font-family: var(--font-display);
+  font-size: var(--step-size);
   font-weight: 700;
-  letter-spacing: 0;
-  line-height: 1.05;
+  letter-spacing: 0.02em;
+  line-height: 1.15;
+  color: var(--gray-900);
 }
 
-.consult-steps p,
-.consult-note p,
-.consult-close p {
+.consult-steps h2 .consult-num {
+  display: block;
+  margin-bottom: 0.35rem;
+  color: var(--gray-500);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  line-height: 1.2;
+}
+
+.consult-steps p {
   margin: 0;
-  color: #141414;
-  font-size: 1.02rem;
-  line-height: 1.55;
+  color: var(--ink-on-paper);
+  font-size: 1rem;
+  line-height: 1.5;
+  max-width: 34ch;
 }
 
+/* ---- FAQ ---- */
 .consult-faq {
-  margin-top: 72px;
-  padding: 48px 0 56px;
+  margin-top: 0;
+  padding: clamp(48px, 7vh, 64px) 0 clamp(56px, 8vh, 80px);
   background: #141414;
   color: #fff;
 }
 
 .consult-faq-title {
-  grid-column: 2;
-  grid-row: 1;
-  margin: 0 0 1.25rem;
-  padding-left: calc(var(--title-size) * 0.06);
+  margin: 0 0 1.5rem;
   color: #fff;
-  font-family: "Quicksand", "Cabin", sans-serif;
-  font-size: clamp(2.6rem, 6vw, 4rem);
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3.25rem);
   font-weight: 700;
-  letter-spacing: 0;
-  line-height: 1;
+  letter-spacing: 0.02em;
+  line-height: 1.1;
 }
 
-.consult-faq-title span {
-  color: var(--coral);
-  font-family: "Archivo Black", "Cabin", sans-serif;
-  margin-right: 0.12em;
+.consult-faq-list li {
+  color: #fff;
 }
 
-.consult-faq-list {
-  grid-column: 2;
-  grid-row: 2;
+.consult-faq-list li::before {
+  background: var(--gray-500);
 }
 
 .consult-faq-list button {
   display: block;
   width: 100%;
   margin: 0;
-  padding: 0;
+  padding: 0.5rem 0;
   border: 0;
   background: none;
-  color: var(--gray-500);
+  color: #fff;
   font: inherit;
-  font-size: 1.35rem;
-  font-weight: 400;
-  letter-spacing: -0.02em;
-  line-height: 1.3;
+  font-size: clamp(1.0625rem, 1.6vw, 1.2rem);
+  font-weight: 600;
+  line-height: 1.45;
   text-align: left;
   cursor: pointer;
 }
 
+.consult-faq-list button:hover,
+.consult-faq-list button:focus-visible {
+  color: var(--gray-200);
+}
+
 .consult-faq-q {
-  color: var(--gray-500);
+  color: var(--coral);
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  font-weight: 500;
   margin-right: 0.35rem;
 }
 
 .consult-faq-list li {
-  padding-top: 0.9rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.35);
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  padding-left: 0;
+}
+
+.consult-faq-list li::before {
+  display: none;
 }
 
 .consult-faq-a {
-  margin: 0.7rem 0 0;
+  margin: 0.5rem 0 0;
   color: #fff;
-  font-size: 1.35rem;
-  line-height: 1.3;
+  font-size: 1.0625rem;
+  font-weight: 400;
+  line-height: 1.5;
+  max-width: var(--measure);
 }
 
 .consult-faq-a .consult-faq-q {
@@ -291,23 +324,14 @@ body.join.consult main {
 }
 
 .consult-faq-list li + li {
-  margin-top: 0.9rem;
-}
-
-.consult-close p + p {
-  margin-top: 0.4rem;
-}
-
-.consult-close strong {
-  color: var(--ink);
-  font-weight: 700;
+  margin-top: 0.5rem;
 }
 
 body.consult .site-footer__legal a {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 0.6875rem;
   font-weight: 500;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   text-decoration: none;
 }
@@ -325,11 +349,21 @@ body.consult .nav__consult:hover {
 @media (max-width: 720px) {
   .consult-steps {
     grid-template-columns: 1fr;
-    gap: 40px;
+    gap: 36px;
   }
 
-  .consult-aim,
-  .consult-work {
-    padding-top: 56px;
+  .consult-steps li:nth-child(2),
+  .consult-steps li:nth-child(4) {
+    margin-top: 0;
+  }
+
+  .consult-aim {
+    padding-top: 48px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .consult-lissajous {
+    opacity: 0.85;
   }
 }
