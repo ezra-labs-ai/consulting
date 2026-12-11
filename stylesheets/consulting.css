@@ -59,10 +59,10 @@ body.join.consult main {
 
 .consult-slash {
   color: var(--coral);
-  font-family: "Geist Pixel", "Cabin", sans-serif;
+  font-family: "Archivo Black", "Cabin", sans-serif;
   font-size: var(--title-size);
   font-weight: 400;
-  letter-spacing: 0;
+  letter-spacing: -0.02em;
   line-height: 0.84;
 }
 
@@ -159,9 +159,8 @@ body.join.consult main {
 
 .consult-points:not(.consult-faq-list) span {
   color: var(--coral);
-  font-family: "Geist Pixel", "Cabin", sans-serif;
   margin-right: 0.4rem;
-  font-weight: 400;
+  font-weight: 700;
 }
 
 .consult-faq-list .consult-faq-a .consult-faq-q {
@@ -187,6 +186,8 @@ body.join.consult main {
 
 .consult-steps h2 .consult-mark {
   color: var(--coral);
+  font-family: "Cabin", sans-serif;
+  font-weight: 700;
   margin-right: 0.12em;
 }
 
@@ -237,7 +238,7 @@ body.join.consult main {
 
 .consult-faq-title span {
   color: var(--coral);
-  font-family: "Geist Pixel", "Cabin", sans-serif;
+  font-family: "Archivo Black", "Cabin", sans-serif;
   margin-right: 0.12em;
 }
 
