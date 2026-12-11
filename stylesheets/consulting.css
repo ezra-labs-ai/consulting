@@ -159,8 +159,9 @@ body.join.consult main {
 
 .consult-points:not(.consult-faq-list) span {
   color: var(--coral);
+  font-family: "Geist Pixel", "Cabin", sans-serif;
   margin-right: 0.4rem;
-  font-weight: 700;
+  font-weight: 400;
 }
 
 .consult-faq-list .consult-faq-a .consult-faq-q {
@@ -191,14 +192,17 @@ body.join.consult main {
 
 .consult-steps h2 .consult-num {
   color: var(--gray-500);
+  font-family: "Cabin", sans-serif;
+  font-weight: 500;
   margin-right: 0.28em;
 }
 
 .consult-steps h2 {
   margin: 0.35rem 0 0.45rem;
+  font-family: "Geist Pixel", "Cabin", sans-serif;
   font-size: clamp(1.7rem, 3vw, 2.2rem);
-  font-weight: 700;
-  letter-spacing: -0.035em;
+  font-weight: 400;
+  letter-spacing: 0;
   line-height: 1.05;
 }
 
