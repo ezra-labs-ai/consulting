@@ -28,11 +28,19 @@ body.join.consult.letterbox .site-footer.site-footer--minimal {
   padding: 14px 0;
 }
 
+body.join.consult.letterbox .site-footer.site-footer--minimal .wrap {
+  max-width: var(--maxw);
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: var(--gut);
+  box-sizing: border-box;
+}
+
 body.consult {
   --font-display: "Goldman", "Cabin", system-ui, sans-serif;
   --font-sans: "Source Sans 3", "Cabin", system-ui, -apple-system, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Code", monospace;
-  --title-size: clamp(2.75rem, 10vw, 5.5rem);
+  --title-size: clamp(1.5rem, 5.8vw, 3.65rem);
   --step-size: clamp(1.5rem, 2.8vw, 2rem);
   --ink-on-paper: #141414;
   --measure: 66ch;
@@ -95,9 +103,15 @@ body.join.consult main {
   padding: calc(var(--header-h) + 48px) 0 calc(var(--letterbox-h) + 64px);
 }
 
-.consult-wrap {
-  width: min(1080px, calc(100% - (var(--gut) * 2)));
-  margin: 0 auto;
+/* One shared column: same left edge as header .wrap and footer .wrap */
+body.consult .site-header .wrap,
+body.consult .consult-wrap,
+body.consult .site-footer .wrap {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--maxw);
+  margin-inline: auto;
+  padding-inline: var(--gut);
 }
 
 /* ---- hero ---- */
@@ -119,18 +133,26 @@ body.join.consult main {
 .consult-hero__inner {
   position: relative;
   z-index: 1;
-  max-width: var(--measure);
+  max-width: min(100%, 52rem);
 }
 
-.consult-hero h1 {
+.consult-hero-title {
   margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.06em;
   color: var(--gray-900);
   font-family: var(--font-display);
   font-size: var(--title-size);
   font-weight: 700;
   letter-spacing: 0.02em;
-  line-height: 1.08;
-  text-wrap: balance;
+  line-height: 1.06;
+  max-width: 100%;
+}
+
+.consult-hero-title__line {
+  display: block;
 }
 
 .consult-lede-block {
@@ -159,10 +181,6 @@ body.join.consult main {
   padding: clamp(40px, 6vh, 56px) 0;
   background: var(--gray-900);
   color: #fff;
-}
-
-.consult-aim .consult-wrap {
-  max-width: min(1080px, calc(var(--measure) + 8rem));
 }
 
 .consult-aim-line {

@@ -17,7 +17,7 @@
       a: 5,
       b: 4,
       d: Math.PI / 2,
-      scale: 0.34,
+      scale: 0.3,
       color: "rgba(38, 38, 38, 0.09)",
       width: 1.25,
     },
@@ -41,8 +41,8 @@
   function drawCurve(c, phase, w, h) {
     var g = gcd(c.a, c.b);
     var tMax = (2 * Math.PI * c.b) / g;
-    var cx = w * 0.62;
-    var cy = h * 0.42;
+    var cx = w * 0.82;
+    var cy = h * 0.36;
     var amp = Math.min(w, h) * c.scale;
     var samples = 1000;
     var i;
