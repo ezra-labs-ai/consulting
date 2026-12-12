@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ezra Labs AI</title>
+  <script>
+    (function () {
+      var map = {
+        "/privacy": "/privacy.html",
+        "/terms": "/terms.html"
+      };
+      var path = location.pathname.replace(/\/+$/, "") || "/";
+      if (map[path]) {
+        location.replace(map[path] + location.search + location.hash);
+      }
+    })();
+  </script>
+</head>
+<body>
+  <p><a href="/">Consulting</a></p>
+</body>
+</html>
