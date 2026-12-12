@@ -51,10 +51,6 @@ body.join.consult main {
 
 .consult-hero {
   --title-size: clamp(1.85rem, 3.4vw, 2.7rem);
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  column-gap: 0.04em;
-  align-items: start;
 }
 
 .consult-slash {
@@ -73,7 +69,7 @@ body.join.consult main {
 .consult-lede {
   max-width: 36rem;
   margin: 0.55rem 0 0;
-  padding-left: calc(var(--title-size) * 0.06);
+  padding-left: 0;
   color: #141414;
   font-size: clamp(1.225rem, 2.1vw, 1.525rem);
   font-weight: 400;
@@ -83,9 +79,9 @@ body.join.consult main {
 .consult-hero h1 {
   margin: 0;
   color: var(--ink);
-  font-family: "KoHo", "Cabin", sans-serif;
+  font-family: "IBM Plex Sans", system-ui, sans-serif;
   font-size: var(--title-size);
-  font-weight: 500;
+  font-weight: 700;
   letter-spacing: 0;
   line-height: 1;
 }
