@@ -4,14 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AI for Business Owners that are Skeptical of AI. — Ezra Labs AI</title>
-  <meta name="description" content="The consulting branch of Ezra Labs AI. Houston. Small businesses, anywhere." />
+  <meta name="description" content="AI for Business Owners that are Skeptical of AI." />
   <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
   <link rel="icon" href="assets/favi-dark.svg" type="image/svg+xml" />
   <link rel="icon" href="assets/favi-dark.png" type="image/png" sizes="32x32" />
   <link rel="stylesheet" href="stylesheets/fonts.css?v=12" />
   <link rel="stylesheet" href="stylesheets/ezra.css?v=2" />
   <link rel="stylesheet" href="stylesheets/join.css" />
-  <link rel="stylesheet" href="stylesheets/consulting.css?v=27" />
+  <link rel="stylesheet" href="stylesheets/consulting.css?v=28" />
   <link rel="alternate" type="text/plain" href="https://ezralabsai.dev/llms.txt" title="LLM brief" />
   <link rel="llms-txt" type="text/plain" href="https://ezralabsai.dev/llms.txt" title="LLM brief" />
 </head>
@@ -33,66 +33,6 @@
     <section class="consult-hero consult-wrap">
       <div class="consult-titleblock">
         <h1>AI for Business Owners that are Skeptical of AI.</h1>
-        <p class="consult-lede">The consulting branch of Ezra Labs AI</p>
-        <p class="consult-lede">Based in Houston</p>
-        <p class="consult-lede">Small businesses, anywhere</p>
-      </div>
-    </section>
-
-    <section class="consult-aim" aria-label="The aim">
-      <div class="consult-wrap consult-align">
-        <p class="consult-aim-line">Minimally Invasive.</p>
-        <span class="consult-slash consult-slash--ghost" aria-hidden="true">/</span>
-        <ul class="consult-points">
-          <li><span aria-hidden="true">/</span>Puts your system first</li>
-          <li><span aria-hidden="true">/</span>Approachable tools, based on the work you and your team actually do</li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="consult-work consult-wrap" aria-label="The work">
-      <ol class="consult-steps">
-        <li>
-          <h2><span class="consult-mark" aria-hidden="true">/</span><span class="consult-num">01</span>Talk</h2>
-          <p>What you use now, and what is in the way.</p>
-        </li>
-        <li>
-          <h2><span class="consult-mark" aria-hidden="true">/</span><span class="consult-num">02</span>Look</h2>
-          <p>The tools and the systems already on the floor.</p>
-        </li>
-        <li>
-          <h2><span class="consult-mark" aria-hidden="true">/</span><span class="consult-num">03</span>Choose</h2>
-          <p>Work with what is there, or change the system. Your call.</p>
-        </li>
-        <li>
-          <h2><span class="consult-mark" aria-hidden="true">/</span><span class="consult-num">04</span>Settle</h2>
-          <p>The people who use it can live with it.</p>
-        </li>
-      </ol>
-    </section>
-
-    <section class="consult-faq" aria-label="FAQ">
-      <div class="consult-wrap consult-align">
-        <h2 class="consult-faq-title"><span aria-hidden="true">/</span>FAQ</h2>
-        <span class="consult-slash consult-slash--ghost" aria-hidden="true">/</span>
-        <ul class="consult-points consult-faq-list">
-          <li>
-            <button type="button" aria-expanded="false">
-              <span class="consult-faq-q">Q.</span> Who is it for?
-            </button>
-            <p class="consult-faq-a" hidden>
-              <span class="consult-faq-q">A.</span> Small businesses, anywhere.
-            </p>
-          </li>
-          <li>
-            <button type="button" aria-expanded="false">
-              <span class="consult-faq-q">Q.</span> What comes first?
-            </button>
-            <p class="consult-faq-a" hidden>
-              <span class="consult-faq-q">A.</span> Your system.
-            </p>
-          </li>
-        </ul>
       </div>
     </section>
   </main>
@@ -109,15 +49,6 @@
 
   <script>
     document.getElementById("y").textContent = String(new Date().getFullYear());
-    document.querySelectorAll(".consult-faq-list button").forEach(function (button) {
-      button.addEventListener("click", function () {
-        var answer = button.parentElement.querySelector(".consult-faq-a");
-        var open = button.getAttribute("aria-expanded") === "true";
-        button.setAttribute("aria-expanded", open ? "false" : "true");
-        if (open) answer.setAttribute("hidden", "");
-        else answer.removeAttribute("hidden");
-      });
-    });
   </script>
 </body>
 </html>

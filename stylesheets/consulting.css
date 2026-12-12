@@ -20,7 +20,7 @@
 }
 
 body.consult {
-  --title-size: clamp(1.85rem, 3.4vw, 2.7rem);
+  --title-size: clamp(2.6rem, 5.2vw, 4.4rem);
 }
 
 body.join.consult main {
@@ -50,7 +50,7 @@ body.join.consult main {
 }
 
 .consult-hero {
-  --title-size: clamp(1.85rem, 3.4vw, 2.7rem);
+  --title-size: clamp(2.6rem, 5.2vw, 4.4rem);
 }
 
 .consult-slash {
