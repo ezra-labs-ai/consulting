@@ -1,452 +1,335 @@
-/* Consulting page, pass 1: the base bento.
-   Tokens and structure follow the main site (ezralabsai.dev): 1180px container, 24px gutters, 62px header,
-   snap sections, restacking at 1040 / 900 / 560. Colors are the light set: paper, charcoal, white, coral.
-   Every color on the page is read from a slot below, so a settings panel can switch each slot later.
-   Type scale: major third 1.25. 14 / 16 / 20 / 25 / 31 / 39 / 49. */
-
-:root {
-  /* palette: the only colors on the page */
-  --charcoal: #262626;
-  --coral: #e85a4a;
-  --paper: #f5f5f5;
-  --white: #ffffff;
-  --stage: #dcdcdc;          /* page background while building; becomes paper at the end */
-
-  /* color slots: each one points at a palette color */
-  --color-text: var(--charcoal);
-  --color-accent: var(--coral);   /* hover, focus, the slash in the nav; used sparingly */
-  --color-box: var(--paper);
-  --color-page: var(--stage);
-  --color-curve: var(--charcoal); /* the 3D piece, later */
-  --color-rule: color-mix(in srgb, var(--color-text) 16%, transparent);
-
-  /* type slots */
-  --font-display: "KoHo", "IBM Plex Sans", sans-serif;
-  --font-body: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
-
-  --step--1: 0.875rem;   /* 14px: nav and footer only */
-  --step-0: 1rem;        /* 16px */
-  --step-1: 1.25rem;     /* 20px */
-  --step-2: 1.5625rem;   /* 25px */
-  --step-3: 1.9531rem;   /* 31px */
-  --step-4: 2.4414rem;   /* 39px */
-  --step-5: 3.0518rem;   /* 49px */
-
-  /* layout, from the main site */
-  --maxw: 1180px;
-  --gut: clamp(16px, 4vw, 24px);
-  --header-h: 62px;
-
-  /* bento */
-  --gap: 14px;
-  --pad: clamp(10px, 0.8vw, 12px);
-  --radius: 8px;
-}
-
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-
-html {
-  scroll-padding-top: var(--header-h);
-  -webkit-text-size-adjust: 100%;
-}
-
-body.consult {
-  margin: 0;
-  min-height: 100dvh;
-  background: var(--color-page);
-  color: var(--color-text);
-  font-family: var(--font-body);
-  font-size: var(--step-0);
-  line-height: 1.5;
-  font-synthesis: none;
-  -webkit-font-smoothing: antialiased;
-}
-
-.wrap {
-  width: 100%;
-  max-width: var(--maxw);
-  margin-inline: auto;
-  padding-inline: var(--gut);
-}
-
-a:focus-visible {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 3px;
-}
-
-/* ---- header: logo left, links right, as on the main site ---- */
-.site-header {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 100;
-  height: var(--header-h);
-  /* the logo file is paper-colored, so the band is paper too */
-  background: var(--paper);
-  border-bottom: 1px solid var(--color-rule);
-}
-
-.nav {
-  --logo-h: clamp(40px, 4.5vw, 48px);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  height: 100%;
-}
-
-.brand {
-  display: inline-flex;
-  align-items: center;
-  flex-shrink: 0;
-  /* the logo file carries 12px of its own padding at 216px tall; pull it back so the mark meets the container edge */
-  margin-left: calc(var(--logo-h) * -12 / 216);
-}
-
-.brand__img {
-  display: block;
-  height: var(--logo-h);
-  width: auto;
-}
-
-.nav__menu {
+.site-header .nav__menu {
   display: flex;
   align-items: center;
   gap: 1.25rem;
 }
 
-.nav__consult,
-.nav__back {
-  color: var(--color-text);
-  font-size: var(--step--1);
+.site-header .nav__back {
+  color: var(--gray-300);
+  font-family: var(--font-sans);
+  font-size: 14px;
   font-weight: 500;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   text-decoration: none;
-  white-space: nowrap;
-  transition: color 300ms ease;
 }
 
-.nav__consult {
-  font-family: "KoHo", var(--font-body);
+.site-header .nav__back:hover,
+.site-header .nav__back:focus-visible {
+  color: var(--coral);
+}
+
+body.consult {
+  --title-size: clamp(1.85rem, 3.4vw, 2.7rem);
+}
+
+body.join.consult main {
+  display: block;
+  width: 100%;
+  max-width: none;
+  justify-items: stretch;
+  align-items: stretch;
+  padding: calc(var(--header-h) + 64px) 0 88px;
+}
+
+.consult-aim {
+  width: 100%;
+  margin: 40px 0 0;
+  padding: 40px 0 48px;
+  background: var(--gray-900);
+  color: #fff;
+}
+
+.consult-wrap {
+  width: min(1080px, calc(100% - (var(--gut) * 2)));
+  margin: 0 auto;
+}
+
+.consult-kicker {
+  display: none;
+}
+
+.consult-hero {
+  --title-size: clamp(1.85rem, 3.4vw, 2.7rem);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 0.04em;
+  align-items: start;
+}
+
+.consult-slash {
+  color: var(--coral);
+  font-family: "Archivo Black", "Cabin", sans-serif;
+  font-size: var(--title-size);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 0.84;
+}
+
+.consult-titleblock {
+  min-width: 0;
+}
+
+.consult-lede {
+  max-width: 36rem;
+  margin: 0.55rem 0 0;
+  padding-left: calc(var(--title-size) * 0.06);
+  color: #141414;
+  font-size: clamp(1.225rem, 2.1vw, 1.525rem);
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.consult-hero h1 {
+  margin: 0;
+  color: var(--ink);
+  font-family: "KoHo", "Cabin", sans-serif;
+  font-size: var(--title-size);
   font-weight: 500;
   letter-spacing: 0;
-  line-height: 1.2;
-  text-transform: none;
-  text-align: right;
-  white-space: normal;
-  max-width: 22rem;
+  line-height: 1;
 }
 
-.nav__consult:hover,
-.nav__consult:focus-visible,
-.nav__back:hover,
-.nav__back:focus-visible {
-  color: var(--color-accent);
+.consult-lede:first-of-type {
+  margin-top: 1.6rem;
 }
 
-/* ---- snap sections: full screen, header room on top ---- */
-html {
-  scroll-snap-type: y mandatory;
+.consult-aim {
+  margin: 40px 0 0;
+  padding: 40px 0 48px;
+  background: var(--gray-900);
+  color: #fff;
 }
 
-.snap-section {
-  display: flex;
-  flex-direction: column;
-  min-height: 100vh;
-  min-height: 100dvh;
-  padding-top: calc(var(--header-h) + var(--gap));
-  padding-bottom: clamp(32px, 6vh, 64px);
-  scroll-snap-align: start;
-  scroll-snap-stop: always;
+.consult-aim .consult-kicker {
+  color: var(--gray-400);
 }
 
-.snap-section > .wrap {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-}
-
-/* ---- bento: 12 columns, 6 rows, boxes locked together by named areas ---- */
-.bento {
+.consult-align {
   display: grid;
-  flex: 1;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  grid-template-rows: repeat(6, minmax(min-content, 1fr));
-  gap: var(--gap);
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 0.04em;
+  align-items: start;
 }
 
-.bento--hero {
-  grid-template-areas:
-    "curve curve curve curve curve curve curve title  title  title  title  title"
-    "curve curve curve curve curve curve curve title  title  title  title  title"
-    "curve curve curve curve curve curve curve title  title  title  title  title"
-    "curve curve curve curve curve curve curve lede   lede   lede   note-a note-a"
-    "curve curve curve curve curve curve curve lede   lede   lede   note-a note-a"
-    "curve curve curve curve curve curve curve lede   lede   lede   note-b note-b";
-}
-
-.bento--work {
-  grid-template-areas:
-    "w1 w1 w1 w1 w1 w2 w2 w2 w2 w3 w3 w3"
-    "w1 w1 w1 w1 w1 w2 w2 w2 w2 w3 w3 w3"
-    "w1 w1 w1 w1 w1 w4 w4 w4 w4 w3 w3 w3"
-    "w1 w1 w1 w1 w1 w4 w4 w4 w4 w6 w6 w6"
-    "w5 w5 w5 w5 w5 w4 w4 w4 w4 w6 w6 w6"
-    "w5 w5 w5 w5 w5 w4 w4 w4 w4 w6 w6 w6";
-}
-
-.bento--next {
-  grid-template-areas:
-    "n1 n1 n1 n1 n1 n1 n1 n1 n2 n2 n2 n2"
-    "n1 n1 n1 n1 n1 n1 n1 n1 n2 n2 n2 n2"
-    "n1 n1 n1 n1 n1 n1 n1 n1 n3 n3 n3 n3"
-    "n4 n4 n4 n4 n4 n5 n5 n5 n3 n3 n3 n3"
-    "n4 n4 n4 n4 n4 n5 n5 n5 n6 n6 n6 n6"
-    "n4 n4 n4 n4 n4 n5 n5 n5 n6 n6 n6 n6";
-}
-
-.area-curve  { grid-area: curve; }
-.area-title  { grid-area: title; }
-.area-lede   { grid-area: lede; }
-.area-note-a { grid-area: note-a; }
-.area-note-b { grid-area: note-b; }
-.area-w1 { grid-area: w1; }
-.area-w2 { grid-area: w2; }
-.area-w3 { grid-area: w3; }
-.area-w4 { grid-area: w4; }
-.area-w5 { grid-area: w5; }
-.area-w6 { grid-area: w6; }
-.area-n1 { grid-area: n1; }
-.area-n2 { grid-area: n2; }
-.area-n3 { grid-area: n3; }
-.area-n4 { grid-area: n4; }
-.area-n5 { grid-area: n5; }
-.area-n6 { grid-area: n6; }
-
-/* ---- a box: content sits close to its edges ---- */
-.box {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  min-width: 0;
-  padding: var(--pad);
-  background: var(--color-box);
-  border-radius: var(--radius);
-  overflow-wrap: break-word;
-}
-
-/* heading at the top edge, sentence at the bottom edge */
-.box--split {
-  justify-content: space-between;
-}
-
-/* the hero box is the largest; a square-ish whole curve fits inside it at any width */
-#curve-stage {
-  min-height: 420px;
-}
-
-.box h1,
-.box h2 {
-  margin: 0;
-  color: var(--color-text);
-  font-family: var(--font-display);
+.consult-aim-line {
+  grid-column: 2;
+  grid-row: 1;
+  margin: 0 0 1.4rem;
+  padding-left: calc(var(--title-size) * 0.06);
+  color: #fff;
+  font-family: "KoHo", "Cabin", sans-serif;
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
   font-weight: 500;
-  letter-spacing: -0.006em;
-  line-height: 1.1;
-  text-wrap: balance;
+  letter-spacing: 0;
+  line-height: 1.02;
+  text-align: left;
 }
 
-.box p {
+.consult-slash--ghost {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  width: max-content;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  line-height: 0;
+}
+
+.consult-points {
+  grid-column: 2;
+  grid-row: 2;
   margin: 0;
-  max-width: 66ch;
-  text-wrap: pretty;
+  padding: 0 0 0 calc(var(--title-size) * 0.06);
+  list-style: none;
 }
 
-.title-xl { font-size: clamp(var(--step-3), 1.1rem + 2.2vw, var(--step-5)); }
-.title-l  { font-size: clamp(var(--step-3), 1.4rem + 1.2vw, var(--step-4)); }
-.title-m  { font-size: var(--step-2); }
-.title-s  { font-size: var(--step-1); }
-
-.lede {
-  font-size: var(--step-1);
-}
-
-/* ---- button: charcoal outline on paper, as on the main site ---- */
-.btn {
-  align-self: flex-start;
-  display: inline-flex;
-  align-items: center;
-  padding: 10px 16px;
-  border: 1px solid var(--color-text);
-  border-radius: var(--radius);
-  background: transparent;
-  color: var(--color-text);
-  font-weight: 600;
-  text-decoration: none;
-  transition: background-color 300ms ease, color 300ms ease;
-}
-
-.btn:hover {
-  background: var(--color-text);
-  color: var(--color-box);
-}
-
-/* ---- footer: copy left, links right, as on the main site ---- */
-.site-footer {
-  background: var(--paper);
-  border-top: 1px solid var(--color-rule);
-  scroll-snap-align: end;
-}
-
-.site-footer__row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding-block: 16px;
-}
-
-.site-footer__copy {
+.consult-points li {
   margin: 0;
-  font-size: var(--step--1);
+  color: #fff;
+  font-size: 1.35rem;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
 }
 
-.site-footer__legal {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem 1.5rem;
+.consult-points li + li {
+  margin-top: 0.85rem;
 }
 
-.site-footer__legal a {
-  color: var(--color-text);
-  font-size: var(--step--1);
+.consult-points:not(.consult-faq-list) span {
+  color: var(--coral);
+  margin-right: 0.4rem;
+  font-weight: 700;
+}
+
+.consult-faq-list .consult-faq-a .consult-faq-q {
+  color: #e85a4a;
+}
+
+.consult-work {
+  padding: 84px 0 20px;
+}
+
+.consult-steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 56px 72px;
+}
+
+.consult-steps li {
+  max-width: 34ch;
+}
+
+.consult-steps h2 .consult-mark {
+  color: var(--coral);
+  font-family: "Cabin", sans-serif;
+  font-weight: 700;
+  margin-right: 0.12em;
+}
+
+.consult-steps h2 .consult-num {
+  color: var(--gray-500);
+  font-family: "Cabin", sans-serif;
+  font-weight: 500;
+  margin-right: 0.28em;
+}
+
+.consult-steps h2 {
+  margin: 0.35rem 0 0.45rem;
+  font-family: "KoHo", "Cabin", sans-serif;
+  font-size: clamp(1.7rem, 3vw, 2.2rem);
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1.05;
+}
+
+.consult-steps p,
+.consult-note p,
+.consult-close p {
+  margin: 0;
+  color: #141414;
+  font-size: 1.02rem;
+  line-height: 1.55;
+}
+
+.consult-faq {
+  margin-top: 72px;
+  padding: 48px 0 56px;
+  background: #141414;
+  color: #fff;
+}
+
+.consult-faq-title {
+  grid-column: 2;
+  grid-row: 1;
+  margin: 0 0 1.25rem;
+  padding-left: calc(var(--title-size) * 0.06);
+  color: #fff;
+  font-family: "KoHo", "Cabin", sans-serif;
+  font-size: clamp(2.6rem, 6vw, 4rem);
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1;
+}
+
+.consult-faq-title span {
+  color: var(--coral);
+  font-family: "Archivo Black", "Cabin", sans-serif;
+  margin-right: 0.12em;
+}
+
+.consult-faq-list {
+  grid-column: 2;
+  grid-row: 2;
+}
+
+.consult-faq-list button {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--gray-500);
+  font: inherit;
+  font-size: 1.35rem;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+  text-align: left;
+  cursor: pointer;
+}
+
+.consult-faq-q {
+  color: var(--gray-500);
+  margin-right: 0.35rem;
+}
+
+.consult-faq-list li {
+  padding-top: 0.9rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.consult-faq-a {
+  margin: 0.7rem 0 0;
+  color: #fff;
+  font-size: 1.35rem;
+  line-height: 1.3;
+}
+
+.consult-faq-a .consult-faq-q {
+  color: var(--coral);
+}
+
+.consult-faq-list button:focus-visible {
+  outline: 2px solid var(--coral);
+  outline-offset: 3px;
+}
+
+.consult-faq-list li + li {
+  margin-top: 0.9rem;
+}
+
+.consult-close p + p {
+  margin-top: 0.4rem;
+}
+
+.consult-close strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+body.consult .site-footer__legal a {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
   text-decoration: none;
-  transition: color 300ms ease;
 }
 
-.site-footer__legal a:hover,
-.site-footer__legal a:focus-visible {
-  color: var(--color-accent);
+body.consult .site-footer__legal a:hover,
+body.consult .nav__consult:hover {
+  color: var(--coral);
 }
 
-/* ---- restack at 1040: 6 columns, rows follow their content ---- */
-@media (max-width: 1040px) {
-  html {
-    scroll-snap-type: y proximity;
-  }
-
-  .bento {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    grid-template-rows: none;
-    grid-auto-rows: auto;
-  }
-
-  .bento--hero {
-    grid-template-areas:
-      "curve  curve  curve  curve  curve  curve"
-      "title  title  title  title  title  title"
-      "lede   lede   lede   lede   note-a note-a"
-      "lede   lede   lede   lede   note-b note-b";
-  }
-
-  .bento--work {
-    grid-template-areas:
-      "w1 w1 w1 w1 w1 w1"
-      "w2 w2 w2 w3 w3 w3"
-      "w4 w4 w4 w4 w6 w6"
-      "w5 w5 w5 w5 w6 w6";
-  }
-
-  .bento--next {
-    grid-template-areas:
-      "n1 n1 n1 n1 n1 n1"
-      "n2 n2 n2 n3 n3 n3"
-      "n4 n4 n4 n5 n5 n5"
-      "n6 n6 n6 n6 n6 n6";
-  }
-
-  #curve-stage {
-    aspect-ratio: 1 / 1;
-    max-height: 80dvh;
-    min-height: 0;
-  }
+.consult a:focus-visible {
+  outline: 2px solid var(--coral);
+  outline-offset: 3px;
 }
 
-/* ---- restack at 900: 2 columns ---- */
-@media (max-width: 900px) {
-  .bento {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+@media (max-width: 720px) {
+  .consult-steps {
+    grid-template-columns: 1fr;
+    gap: 40px;
   }
 
-  .bento--hero {
-    grid-template-areas:
-      "curve  curve"
-      "title  title"
-      "lede   note-a"
-      "lede   note-b";
-  }
-
-  .bento--work {
-    grid-template-areas:
-      "w1 w1"
-      "w2 w3"
-      "w4 w4"
-      "w5 w6";
-  }
-
-  .bento--next {
-    grid-template-areas:
-      "n1 n1"
-      "n2 n3"
-      "n4 n5"
-      "n6 n6";
-  }
-
-  .box {
-    min-height: 7rem;
-  }
-}
-
-/* ---- restack at 560: one column, source order ---- */
-@media (max-width: 560px) {
-  .bento {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: none;
-  }
-
-  .bento > .box {
-    grid-area: auto;
-  }
-
-  .box {
-    min-height: 5.5rem;
-  }
-
-  #curve-stage {
-    min-height: 0;
-  }
-
-  .nav__menu {
-    gap: 0.875rem;
-  }
-
-  .site-footer__row {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .nav__consult,
-  .nav__back,
-  .btn,
-  .site-footer__legal a {
-    transition: none;
+  .consult-aim,
+  .consult-work {
+    padding-top: 56px;
   }
 }
