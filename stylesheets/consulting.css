@@ -301,9 +301,45 @@ body.join.consult main {
 
 body.consult .site-footer__legal {
   display: flex;
-  flex: 1;
-  justify-content: space-between;
-  margin-left: 2rem;
+  justify-content: flex-end;
+  gap: 1.75rem;
+  margin-left: auto;
+}
+
+.consult-pairs {
+  display: flex;
+  flex-direction: column;
+  gap: 2.75rem;
+  margin-top: 3.5rem;
+}
+
+.consult-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(1.25rem, 4vw, 3rem);
+  align-items: center;
+}
+
+.consult-card {
+  background: var(--gray-300);
+  aspect-ratio: 4 / 3;
+  width: 100%;
+}
+
+.consult-pair p {
+  margin: 0;
+  color: var(--ink);
+  font-family: "IBM Plex Sans", system-ui, sans-serif;
+  font-size: clamp(1.7rem, 3.2vw, 2.6rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+@media (max-width: 700px) {
+  .consult-pair {
+    grid-template-columns: 1fr;
+  }
 }
 
 body.consult .site-footer__legal a {
