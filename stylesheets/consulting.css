@@ -20,7 +20,7 @@
 }
 
 body.consult {
-  --title-size: clamp(2.6rem, 5.2vw, 4.4rem);
+  --title-size: clamp(3.1rem, 6.2vw, 5.2rem);
 }
 
 body.join.consult main {
@@ -50,7 +50,7 @@ body.join.consult main {
 }
 
 .consult-hero {
-  --title-size: clamp(2.6rem, 5.2vw, 4.4rem);
+  --title-size: clamp(3.1rem, 6.2vw, 5.2rem);
 }
 
 .consult-slash {
@@ -297,6 +297,13 @@ body.join.consult main {
 .consult-close strong {
   color: var(--ink);
   font-weight: 700;
+}
+
+body.consult .site-footer__legal {
+  display: flex;
+  flex: 1;
+  justify-content: space-between;
+  margin-left: 2rem;
 }
 
 body.consult .site-footer__legal a {
