@@ -91,28 +91,109 @@ body.join.consult main {
 .consult-stage {
   position: relative;
   min-height: 28rem;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
 }
 
-.consult-cloud-word {
-  position: absolute;
+.consult-build {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+}
+
+.consult-build__row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 4px;
+}
+
+.wood {
+  --wood-face: #e7d3b0;
+  --wood-edge: #c4a574;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   margin: 0;
-  padding: 0.15rem 0.2rem;
-  border: 0;
-  background: transparent;
-  color: var(--gray-700);
+  padding: 0;
+  border: 1px solid var(--wood-edge);
+  background:
+    linear-gradient(90deg, rgba(90, 60, 30, 0.08), transparent 22%, transparent 78%, rgba(90, 60, 30, 0.1)),
+    linear-gradient(#f4e6cf, var(--wood-face) 40%, #dcc29a);
+  color: #3a2c1e;
   font-family: "IBM Plex Sans", system-ui, sans-serif;
-  font-size: clamp(0.95rem, 1.5vw, 1.2rem);
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  line-height: 1;
-  cursor: pointer;
-  animation: consult-float 8s ease-in-out infinite;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  box-shadow: 2px 2px 0 rgba(120, 86, 48, 0.18);
+  cursor: default;
 }
 
-.consult-cloud-word:hover,
-.consult-cloud-word:focus-visible {
+button.wood {
+  cursor: pointer;
+}
+
+button.wood:hover,
+button.wood:focus-visible {
   color: var(--coral);
-  outline: none;
+  outline: 2px solid var(--coral);
+  outline-offset: 2px;
+}
+
+.wood--brick {
+  width: 58px;
+  height: 32px;
+}
+
+.wood--long {
+  width: 96px;
+  height: 32px;
+}
+
+.wood--post {
+  width: 28px;
+  height: 72px;
+  border-radius: 14px;
+}
+
+.wood--arch {
+  width: 120px;
+  height: 64px;
+  border-radius: 60px 60px 0 0;
+  position: relative;
+}
+
+.wood--arch::after {
+  content: "";
+  position: absolute;
+  left: 22px;
+  right: 22px;
+  bottom: 0;
+  height: 40px;
+  background: var(--paper);
+  border-radius: 40px 40px 0 0;
+}
+
+.wood--peak {
+  width: 0;
+  height: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  border-left: 34px solid transparent;
+  border-right: 34px solid transparent;
+  border-bottom: 40px solid #e0c79a;
+}
+
+.wood--ramp {
+  width: 72px;
+  height: 32px;
+  border: 0;
+  background: #e0c79a;
+  box-shadow: none;
+  clip-path: polygon(0 100%, 100% 100%, 100% 0);
 }
 
 .consult-note {
@@ -138,11 +219,6 @@ body.join.consult main {
   font-size: 0.95rem;
   font-weight: 700;
   letter-spacing: 0.08em;
-}
-
-@keyframes consult-float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-7px); }
 }
 
 @media (max-width: 700px) {

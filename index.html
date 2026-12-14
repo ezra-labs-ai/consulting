@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="stylesheets/fonts.css?v=12" />
   <link rel="stylesheet" href="stylesheets/ezra.css?v=2" />
   <link rel="stylesheet" href="stylesheets/join.css" />
-  <link rel="stylesheet" href="stylesheets/consulting.css?v=33" />
+  <link rel="stylesheet" href="stylesheets/consulting.css?v=34" />
   <link rel="alternate" type="text/plain" href="https://ezralabsai.dev/llms.txt" title="LLM brief" />
   <link rel="llms-txt" type="text/plain" href="https://ezralabsai.dev/llms.txt" title="LLM brief" />
 </head>
@@ -36,7 +36,31 @@
           <p class="consult-note__hint">Choose a word.</p>
         </aside>
       </div>
-      <div class="consult-stage" id="consult-cloud" role="group" aria-label="Words"></div>
+      <div class="consult-stage">
+        <div class="consult-build" id="consult-cloud" role="group" aria-label="Words">
+          <div class="consult-build__row">
+            <span class="wood wood--peak" aria-hidden="true"></span>
+          </div>
+          <div class="consult-build__row">
+            <span class="wood wood--arch" aria-hidden="true"></span>
+          </div>
+          <div class="consult-build__row">
+            <button type="button" class="wood wood--brick" data-word="AI">AI</button>
+            <span class="wood wood--post" aria-hidden="true"></span>
+            <button type="button" class="wood wood--brick" data-word="LLM">LLM</button>
+          </div>
+          <div class="consult-build__row">
+            <button type="button" class="wood wood--brick" data-word="API">API</button>
+            <button type="button" class="wood wood--brick" data-word="MCP">MCP</button>
+            <button type="button" class="wood wood--brick" data-word="RAG">RAG</button>
+          </div>
+          <div class="consult-build__row">
+            <span class="wood wood--ramp" aria-hidden="true"></span>
+            <button type="button" class="wood wood--long" data-word="Prompt">Prompt</button>
+            <button type="button" class="wood wood--brick" data-word="Data">Data</button>
+          </div>
+        </div>
+      </div>
     </section>
   </main>
 
@@ -54,52 +78,36 @@
     document.getElementById("y").textContent = String(new Date().getFullYear());
 
     (function () {
-      var terms = [
-        { word: "AI", x: 8, y: 6, say: "Software that takes on a task by finding a pattern, instead of following only a fixed script." },
-        { word: "LLM", x: 46, y: 4, say: "A model that works in language. It writes the next words from the words it was given." },
-        { word: "Model", x: 22, y: 22, say: "The trained system that produces the answer." },
-        { word: "Prompt", x: 58, y: 24, say: "The instruction you give the model. The words you type are the start of the work." },
-        { word: "Context", x: 6, y: 40, say: "Everything the model can see while it answers: the question, the files, and the earlier turns." },
-        { word: "Token", x: 40, y: 42, say: "A small piece of text the model counts. Many prices are based on this count." },
-        { word: "API", x: 68, y: 48, say: "A door. One program asks another program for something, and gets an answer back." },
-        { word: "MCP", x: 14, y: 58, say: "A way for a model to use a tool you already have, such as a file, a calendar, or a mailbox." },
-        { word: "RAG", x: 48, y: 62, say: "The model looks at your documents first, then answers from those." },
-        { word: "Agent", x: 76, y: 14, say: "A program that can take several steps, not only reply once." },
-        { word: "Automation", x: 4, y: 76, say: "A task that runs the same way each time, without a person doing every step." },
-        { word: "Integration", x: 36, y: 80, say: "A join between two tools you already use, so the work does not get typed twice." },
-        { word: "Workflow", x: 70, y: 74, say: "The order the work already follows, from the first step to the last." },
-        { word: "Hallucination", x: 18, y: 90, say: "An answer that sounds sure and is not true." },
-        { word: "Data", x: 54, y: 92, say: "The records the answer is built from: files, messages, numbers, names." },
-        { word: "Privacy", x: 78, y: 88, say: "Who is allowed to see what you send, and where that information is kept." }
-      ];
+      var says = {
+        AI: "Software that takes on a task by finding a pattern, instead of following only a fixed script.",
+        LLM: "A model that works in language. It writes the next words from the words it was given.",
+        API: "A door. One program asks another program for something, and gets an answer back.",
+        MCP: "A way for a model to use a tool you already have, such as a file, a calendar, or a mailbox.",
+        RAG: "The model looks at your documents first, then answers from those.",
+        Prompt: "The instruction you give the model. The words you type are the start of the work.",
+        Data: "The records the answer is built from: files, messages, numbers, names."
+      };
       var cloud = document.getElementById("consult-cloud");
       var note = document.getElementById("consult-note");
       if (!cloud || !note) return;
 
-      function show(term) {
+      function show(word) {
         note.innerHTML = "";
         var name = document.createElement("p");
         name.className = "consult-note__word";
-        name.textContent = term.word;
+        name.textContent = word;
         var body = document.createElement("p");
         body.className = "consult-note__body";
-        body.textContent = term.say;
+        body.textContent = says[word];
         note.appendChild(name);
         note.appendChild(body);
       }
 
-      terms.forEach(function (term, index) {
-        var button = document.createElement("button");
-        button.type = "button";
-        button.className = "consult-cloud-word";
-        button.textContent = term.word;
-        button.style.left = term.x + "%";
-        button.style.top = term.y + "%";
-        button.style.animationDelay = (index * 0.35) + "s";
-        button.addEventListener("pointerenter", function () { show(term); });
-        button.addEventListener("focus", function () { show(term); });
-        button.addEventListener("click", function () { show(term); });
-        cloud.appendChild(button);
+      cloud.querySelectorAll("[data-word]").forEach(function (button) {
+        var word = button.getAttribute("data-word");
+        button.addEventListener("pointerenter", function () { show(word); });
+        button.addEventListener("focus", function () { show(word); });
+        button.addEventListener("click", function () { show(word); });
       });
     })();
   </script>
