@@ -89,7 +89,60 @@ body.join.consult main {
 }
 
 .consult-stage {
-  min-height: 12rem;
+  position: relative;
+  min-height: 28rem;
+}
+
+.consult-cloud-word {
+  position: absolute;
+  margin: 0;
+  padding: 0.15rem 0.2rem;
+  border: 0;
+  background: transparent;
+  color: var(--gray-700);
+  font-family: "IBM Plex Sans", system-ui, sans-serif;
+  font-size: clamp(0.95rem, 1.5vw, 1.2rem);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  cursor: pointer;
+  animation: consult-float 8s ease-in-out infinite;
+}
+
+.consult-cloud-word:hover,
+.consult-cloud-word:focus-visible {
+  color: var(--coral);
+  outline: none;
+}
+
+.consult-note {
+  margin-top: 1.75rem;
+  max-width: 28rem;
+  min-height: 5rem;
+}
+
+.consult-note__hint,
+.consult-note__body {
+  margin: 0;
+  color: var(--gray-600);
+  font-family: "IBM Plex Sans", system-ui, sans-serif;
+  font-size: 1.05rem;
+  font-weight: 400;
+  line-height: 1.45;
+}
+
+.consult-note__word {
+  margin: 0 0 0.35rem;
+  color: var(--ink);
+  font-family: "IBM Plex Sans", system-ui, sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+@keyframes consult-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
 }
 
 @media (max-width: 700px) {
@@ -98,7 +151,7 @@ body.join.consult main {
   }
 
   .consult-stage {
-    display: none;
+    min-height: 22rem;
   }
 }
 
