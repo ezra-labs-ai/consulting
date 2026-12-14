@@ -90,10 +90,15 @@ body.join.consult main {
 
 .consult-stage {
   position: relative;
-  min-height: 28rem;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
+  min-height: 26rem;
+  height: 100%;
+  overflow: hidden;
+}
+
+.consult-stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 .consult-build {
@@ -265,7 +270,7 @@ button.wood:focus-visible {
 }
 
 .consult-lede:first-of-type {
-  margin-top: 1.6rem;
+  margin-top: 1.25rem;
 }
 
 .consult-aim {
