@@ -21,6 +21,35 @@
 
 body.consult {
   --title-size: clamp(3.1rem, 6.2vw, 5.2rem);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+body.consult .site-header {
+  background: var(--paper);
+  border-bottom: 1px solid var(--gray-200);
+}
+
+body.consult .site-header .nav__consult {
+  color: var(--gray-700);
+}
+
+body.consult .site-footer.site-footer--minimal {
+  background: var(--paper);
+  border-top: 1px solid var(--gray-200);
+}
+
+body.consult .site-footer.site-footer--minimal .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+}
+
+body.consult .site-footer--minimal .site-footer__copy {
+  margin: 0;
+  text-align: left;
 }
 
 body.join.consult main {
