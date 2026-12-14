@@ -25,9 +25,73 @@ body.consult {
   color: var(--ink);
 }
 
+html:has(body.consult-home) {
+  height: 100%;
+  overflow: hidden;
+}
+
+body.consult.consult-home {
+  height: 100dvh;
+  overflow: hidden;
+  background: #f5f5f5;
+}
+
 body.consult .site-header {
-  background: var(--paper);
-  border-bottom: 1px solid var(--gray-200);
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: #f5f5f5;
+  border-bottom: 1px solid #dcdcdc;
+}
+
+body.consult .site-header .wrap.nav {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+}
+
+body.consult .site-header .brand {
+  justify-self: start;
+}
+
+body.consult .site-header .nav__menu {
+  grid-column: 2;
+  justify-content: center;
+  gap: 0.7rem;
+}
+
+body.consult .site-header .nav__bar {
+  color: var(--gray-500);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+body.consult .site-header .nav__consult[aria-current="page"] {
+  color: var(--coral);
+}
+
+body.consult.legal main {
+  place-items: start;
+  justify-items: start;
+  max-width: var(--maxw);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+body.consult.legal .join-sheet {
+  margin-left: 0;
+  margin-right: auto;
+}
+
+body.join.consult.consult-home main {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  padding: calc(var(--header-h) + 12px) 14px 12px;
 }
 
 body.consult .site-header .nav__consult {
@@ -78,19 +142,74 @@ body.join.consult main {
   display: none;
 }
 
-.consult-hero {
-  --title-size: clamp(3.1rem, 6.2vw, 5.2rem);
+.consult-bento {
+  --title-size: clamp(2.4rem, 4.2vw, 3.6rem);
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: clamp(1.5rem, 4vw, 3rem);
-  width: min(1180px, calc(100% - (var(--gut) * 2)));
-  margin: 0 auto;
-  align-items: start;
+  grid-template-rows: minmax(0, 1fr);
+  gap: 12px 16px;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  margin: 0;
+}
+
+.consult-card {
+  background-color: #f5f5f5;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+body.consult-home .consult-card--title,
+body.consult-home .consult-card--lede {
+  background-color: #f5f5f5;
+}
+
+.consult-card--cloud {
+  grid-column: 1;
+  grid-row: 1;
+  position: relative;
+  min-height: 0;
+  height: 100%;
+}
+
+.consult-side {
+  grid-column: 2;
+  grid-row: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 0;
+  height: 100%;
+}
+
+.consult-card--title,
+.consult-card--lede {
+  padding: clamp(1.25rem, 2vw, 2rem);
+}
+
+.consult-card--title {
+  display: flex;
+  align-items: flex-end;
+  flex: 1;
+  padding-bottom: 0.15rem;
+}
+
+.consult-card--lede {
+  display: flex;
+  align-items: flex-start;
+  flex: 1;
+  padding-top: 0.15rem;
+}
+
+.consult-side {
+  gap: 2px;
 }
 
 .consult-stage {
-  position: relative;
-  min-height: 26rem;
+  position: absolute;
+  inset: 0;
+  min-height: 0;
   height: 100%;
   overflow: hidden;
 }
@@ -99,6 +218,116 @@ body.join.consult main {
   display: block;
   width: 100%;
   height: 100%;
+}
+
+.consult-pull {
+  position: absolute;
+  z-index: 4;
+  top: 12%;
+  left: 50%;
+  width: 340px;
+  margin: 0;
+  padding: 0;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  pointer-events: none;
+}
+
+.consult-pull img,
+.consult-brick img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.consult-pull[hidden] {
+  display: none !important;
+}
+
+.consult-pull.is-pulling {
+  animation: consult-pull-out 0.48s ease;
+}
+
+@keyframes consult-pull-out {
+  0% {
+    transform: translateX(-50%) translateY(26px) scale(0.8);
+  }
+  36% {
+    transform: translateX(-50%) translateY(14px) scale(0.72);
+  }
+  100% {
+    transform: translateX(-50%) translateY(0) scale(1);
+  }
+}
+
+.consult-pull span {
+  display: block;
+  width: max-content;
+  max-width: 100%;
+  margin-top: 0.15rem;
+  padding: 0.22rem 0.85rem 0.34rem;
+  transform: rotate(-2.4deg);
+  transform-origin: center top;
+  color: #f5f5f5;
+  background-color: #262626;
+  font-family: "Special Elite", "IBM Plex Sans", serif;
+  font-size: 1.2rem;
+  font-weight: 400;
+  font-style: normal;
+  line-height: 1.15;
+  text-align: center;
+}
+
+.consult-wall {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  pointer-events: none;
+}
+
+.consult-brick {
+  position: absolute;
+  width: 200px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  pointer-events: auto;
+  animation: consult-brick-drop 0.34s ease;
+}
+
+.consult-tip {
+  position: absolute;
+  z-index: 5;
+  margin: 0;
+  padding: 0.2rem 0.55rem 0.28rem;
+  color: #f5f5f5;
+  background-color: #262626;
+  font-family: "Special Elite", "IBM Plex Sans", serif;
+  font-size: 0.95rem;
+  font-weight: 400;
+  line-height: 1.15;
+  text-align: center;
+  pointer-events: none;
+}
+
+.consult-tip[hidden] {
+  display: none !important;
+}
+
+@keyframes consult-brick-drop {
+  from {
+    transform: translateY(-120px);
+  }
+  to {
+    transform: translateY(0);
+  }
 }
 
 .consult-build {
@@ -226,13 +455,18 @@ button.wood:focus-visible {
   letter-spacing: 0.08em;
 }
 
-@media (max-width: 700px) {
-  .consult-hero {
+@media (max-width: 800px) {
+  .consult-bento {
     grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    min-height: 0;
   }
 
-  .consult-stage {
-    min-height: 22rem;
+  .consult-card--cloud {
+    grid-column: 1;
+    grid-row: auto;
+    min-height: 0;
+    height: 16rem;
   }
 }
 
@@ -251,26 +485,22 @@ button.wood:focus-visible {
 
 .consult-lede {
   max-width: 36rem;
-  margin: 0.55rem 0 0;
+  margin: 0;
   padding-left: 0;
   color: #141414;
-  font-size: clamp(1.225rem, 2.1vw, 1.525rem);
+  font-size: calc(clamp(1.45rem, 2.4vw, 1.9rem) - 2px);
   font-weight: 400;
-  line-height: 1.4;
+  line-height: 1.45;
 }
 
-.consult-hero h1 {
+.consult-card--title h1 {
   margin: 0;
   color: var(--ink);
   font-family: "IBM Plex Sans", system-ui, sans-serif;
   font-size: var(--title-size);
   font-weight: 700;
   letter-spacing: 0;
-  line-height: 1;
-}
-
-.consult-lede:first-of-type {
-  margin-top: 1.25rem;
+  line-height: 1.05;
 }
 
 .consult-aim {
@@ -534,9 +764,13 @@ body.consult .site-footer__legal a {
   text-decoration: none;
 }
 
-body.consult .site-footer__legal a:hover,
-body.consult .nav__consult:hover {
+body.consult .site-footer__legal a:hover {
   color: var(--coral);
+}
+
+body.consult .site-header .nav__consult:hover,
+body.consult .site-header .nav__consult:focus-visible {
+  color: var(--gray-400);
 }
 
 .consult a:focus-visible {
