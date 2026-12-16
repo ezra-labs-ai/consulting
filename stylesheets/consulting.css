@@ -28,6 +28,7 @@ body.consult {
 html:has(body.consult-home) {
   height: 100%;
   overflow: hidden;
+  background: #f5f5f5;
 }
 
 body.consult.consult-home {
@@ -44,6 +45,48 @@ body.consult .site-header {
   z-index: 100;
   background: #f5f5f5;
   border-bottom: 1px solid #dcdcdc;
+}
+
+body.consult.consult-home .site-header {
+  display: flex;
+  align-items: center;
+  background: #f5f5f5;
+  border-bottom-color: #dcdcdc;
+}
+
+body.consult.consult-home .site-header__talk {
+  margin-left: auto;
+  margin-right: 72px;
+  border: 1px solid #262626;
+  border-radius: 5px;
+  background: #f5f5f5;
+  color: #262626;
+  font-size: 1.047rem;
+  padding: 0.5rem 0.96rem;
+}
+
+body.consult.consult-home .site-header .wrap.nav {
+  position: static;
+}
+
+body.consult.consult-home .nav__menu {
+  display: flex;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  align-items: center;
+  width: max-content;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+}
+
+body.consult.consult-home .site-header .wrap.nav {
+  width: max-content;
+  max-width: none;
+  margin: 0 0 0 72px;
+  padding: 0;
+  grid-template-columns: auto;
 }
 
 body.consult .site-header .wrap.nav {
@@ -63,7 +106,7 @@ body.consult .site-header .nav__menu {
 }
 
 body.consult .site-header .nav__bar {
-  color: var(--gray-500);
+  color: var(--coral);
   font-family: var(--font-sans);
   font-size: 14px;
   font-weight: 400;
@@ -72,6 +115,7 @@ body.consult .site-header .nav__bar {
 
 body.consult .site-header .nav__consult[aria-current="page"] {
   color: var(--coral);
+  font-weight: 700;
 }
 
 body.consult.legal main {
@@ -101,6 +145,11 @@ body.consult .site-header .nav__consult {
 body.consult .site-footer.site-footer--minimal {
   background: var(--paper);
   border-top: 1px solid var(--gray-200);
+}
+
+body.consult.consult-home .site-footer.site-footer--minimal {
+  background: #f5f5f5;
+  border-top-color: var(--gray-200);
 }
 
 body.consult .site-footer.site-footer--minimal .wrap {
@@ -145,7 +194,7 @@ body.join.consult main {
 .consult-bento {
   --title-size: clamp(2.4rem, 4.2vw, 3.6rem);
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 3fr 2fr;
   grid-template-rows: minmax(0, 1fr);
   gap: 12px 16px;
   width: 100%;
@@ -171,39 +220,126 @@ body.consult-home .consult-card--lede {
   position: relative;
   min-height: 0;
   height: 100%;
+  overflow: hidden;
 }
 
 .consult-side {
   grid-column: 2;
   grid-row: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
+  display: grid;
+  grid-template-columns: fit-content(100%) minmax(0, 1fr);
+  grid-template-rows: calc((100% - 2px) * 0.6 - 42px) calc((100% - 2px) * 0.4 + 42px);
+  gap: 2px 0;
   min-height: 0;
   height: 100%;
 }
 
 .consult-card--title,
 .consult-card--lede {
-  padding: clamp(1.25rem, 2vw, 2rem);
+  padding: 0;
 }
 
 .consult-card--title {
-  display: flex;
-  align-items: flex-end;
-  flex: 1;
-  padding-bottom: 0.15rem;
+  grid-column: 1 / -1;
+  grid-row: 1;
 }
 
-.consult-card--lede {
+.consult-lede-grid {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows:
+    calc((100% - 48px) * 3 / 16 + 12px)
+    calc((100% - 48px) * 4.5 / 16)
+    calc((100% - 48px) * 4.5 / 16)
+    calc((100% - 48px) * 4 / 16 + 30px);
+  gap: 2px;
+  min-height: 0;
+  color: #141414;
+  text-align: left;
+  font-family: var(--try-face, "Brygada 1918"), "EB Garamond", serif;
+  font-size: calc(clamp(1.45rem, 2.4vw, 1.9rem) - 2px - 6pt + var(--try-lede, 0pt));
+  font-weight: var(--try-weight, 400);
+  line-height: 1.45;
+}
+
+.consult-mini {
+  min-height: 0;
+  overflow: hidden;
+  padding: 0.45rem clamp(0.9rem, 1.4vw, 1.15rem);
+  background-color: #f5f5f5;
+}
+
+.consult-mini p {
+  margin: 0;
+}
+
+.consult-lede-lead {
+  font-size: calc(1em + 3pt - 1.5px - 1pt);
+}
+
+.consult-mini--actions {
   display: flex;
   align-items: flex-start;
-  flex: 1;
-  padding-top: 0.15rem;
+  justify-content: flex-start;
+  gap: 18px;
+  padding-top: 8px;
+  padding-right: 40px;
+  padding-bottom: 0.45rem;
+  padding-left: 40px;
 }
 
-.consult-side {
-  gap: 2px;
+.consult-coral-btn {
+  border: 0;
+  border-radius: 6px;
+  background: var(--coral);
+  color: #fff;
+  font-family: "IBM Plex Sans", system-ui, sans-serif;
+  font-size: 1.232rem;
+  font-weight: 600;
+  line-height: 1;
+  padding: 0.59rem 1.13rem;
+  cursor: pointer;
+}
+
+.consult-how {
+  border: 1px solid #262626;
+  border-radius: 5px;
+  background: #f5f5f5;
+  color: #262626;
+  font-family: "IBM Plex Sans", system-ui, sans-serif;
+  font-size: 1.1rem;
+  font-weight: 600;
+  line-height: 1;
+  padding: 0.53rem 1.01rem;
+  cursor: pointer;
+}
+
+.consult-lede-grid > .consult-mini:first-child {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: calc(0.45rem + 8px);
+  padding-left: 27.8px;
+}
+
+.consult-lede-grid > .consult-mini:first-child .consult-lede-lead {
+  width: 100%;
+  text-align: left;
+}
+
+.consult-mini:has(.consult-lede__num) {
+  padding-right: 40px;
+  padding-left: 42px;
+}
+
+.consult-mini p:has(.consult-lede__num) {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 0.2em;
+  align-items: start;
 }
 
 .consult-stage {
@@ -223,9 +359,10 @@ body.consult-home .consult-card--lede {
 .consult-pull {
   position: absolute;
   z-index: 4;
-  top: 12%;
+  top: 10%;
   left: 50%;
-  width: 340px;
+  width: min(72%, 300px);
+  max-width: calc(100% - 32px);
   margin: 0;
   padding: 0;
   transform: translateX(-50%);
@@ -267,8 +404,9 @@ body.consult-home .consult-card--lede {
 
 .consult-pull span {
   display: block;
-  width: max-content;
+  width: 100%;
   max-width: 100%;
+  box-sizing: border-box;
   margin-top: 0.15rem;
   padding: 0.22rem 0.85rem 0.34rem;
   transform: rotate(-2.4deg);
@@ -456,17 +594,45 @@ button.wood:focus-visible {
 }
 
 @media (max-width: 800px) {
+  html:has(body.consult-home) {
+    height: auto;
+    overflow: auto;
+  }
+
+  body.consult.consult-home {
+    height: auto;
+    min-height: 100dvh;
+    overflow: visible;
+  }
+
+  body.join.consult.consult-home main {
+    overflow: visible;
+    flex: none;
+  }
+
   .consult-bento {
     grid-template-columns: 1fr;
-    grid-template-rows: auto;
+    grid-template-rows: auto auto;
+    height: auto;
     min-height: 0;
   }
 
   .consult-card--cloud {
     grid-column: 1;
-    grid-row: auto;
-    min-height: 0;
+    grid-row: 1;
+    min-height: 16rem;
     height: 16rem;
+  }
+
+  .consult-side {
+    grid-column: 1;
+    grid-row: 2;
+    height: auto;
+    grid-template-rows: auto auto;
+  }
+
+  .consult-lede-grid {
+    grid-template-rows: auto auto auto auto;
   }
 }
 
@@ -484,21 +650,75 @@ button.wood:focus-visible {
 }
 
 .consult-lede {
-  max-width: 36rem;
+  grid-column: 1;
+  grid-row: 2;
+  z-index: 1;
+  align-self: start;
+  width: 0;
+  min-width: 100%;
+  box-sizing: border-box;
+  max-width: none;
   margin: 0;
-  padding-left: 0;
+  padding: 1.05rem 0 0 clamp(1.25rem, 2vw, 2rem);
   color: #141414;
-  font-size: calc(clamp(1.45rem, 2.4vw, 1.9rem) - 2px);
-  font-weight: 400;
+  text-align: left;
+  font-family: var(--try-face, "Brygada 1918"), "EB Garamond", serif;
+  font-size: calc(clamp(1.45rem, 2.4vw, 1.9rem) - 2px - 5pt + var(--try-lede, 0pt));
+  font-weight: var(--try-weight, 400);
   line-height: 1.45;
 }
 
-.consult-card--title h1 {
+.consult-lede p,
+.consult-lede ol,
+.consult-lede li {
   margin: 0;
-  color: var(--ink);
-  font-family: "IBM Plex Sans", system-ui, sans-serif;
-  font-size: var(--title-size);
+  padding: 0;
+}
+
+.consult-lede p {
+  margin-bottom: 0.55rem;
+  font-size: calc(1em + 3pt);
+}
+
+.consult-lede ol {
+  list-style: none;
+  padding-left: 1.15rem;
+}
+
+.consult-lede li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 0.2em;
+}
+
+.consult-lede li + li {
+  margin-top: 0.4rem;
+}
+
+.consult-lede__num {
+  color: var(--coral);
   font-weight: 700;
+  font-size: calc(1em + 0.5pt);
+}
+
+.consult-mini p:has(.consult-lede__num) > span:not(.consult-lede__num) {
+  font-size: calc(1em - 0.5pt);
+}
+
+.consult-side > h1 {
+  grid-column: 1;
+  grid-row: 1;
+  z-index: 1;
+  align-self: end;
+  box-sizing: border-box;
+  max-width: 100%;
+  margin: 0;
+  padding: 0 0 0.15rem clamp(1.25rem, 2vw, 2rem);
+  color: var(--ink);
+  text-align: left;
+  font-family: var(--try-display-face, "IBM Plex Sans"), system-ui, sans-serif;
+  font-size: calc(var(--title-size) + 8.5pt + var(--try-display, 0pt));
+  font-weight: var(--try-display-weight, 700);
   letter-spacing: 0;
   line-height: 1.05;
 }
@@ -733,7 +953,7 @@ body.consult .site-footer__legal {
   align-items: center;
 }
 
-.consult-card {
+.consult-pair .consult-card {
   background: var(--gray-300);
   aspect-ratio: 4 / 3;
   width: 100%;
@@ -770,12 +990,88 @@ body.consult .site-footer__legal a:hover {
 
 body.consult .site-header .nav__consult:hover,
 body.consult .site-header .nav__consult:focus-visible {
-  color: var(--gray-400);
+  opacity: 0.8;
 }
 
 .consult a:focus-visible {
   outline: 2px solid var(--coral);
   outline-offset: 3px;
+}
+
+@media (max-width: 900px) {
+  body.consult.consult-home .site-header {
+    position: sticky;
+    top: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "brand talk"
+      "menu menu";
+    height: auto;
+    align-items: center;
+    column-gap: 12px;
+    row-gap: 8px;
+    padding: 10px 16px 12px;
+  }
+
+  body.consult.consult-home .site-header .wrap.nav {
+    display: contents;
+  }
+
+  body.consult.consult-home .site-header .brand {
+    grid-area: brand;
+    justify-self: start;
+  }
+
+  body.consult.consult-home .site-header__talk {
+    grid-area: talk;
+    margin: 0;
+    justify-self: end;
+  }
+
+  body.consult.consult-home .nav__menu {
+    grid-area: menu;
+    position: static;
+    left: auto;
+    top: auto;
+    transform: none;
+    width: auto;
+    max-width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+    white-space: normal;
+    row-gap: 4px;
+  }
+
+  body.join.consult.consult-home main {
+    padding-top: 12px;
+  }
+}
+
+@media (max-width: 520px) {
+  body.consult.consult-home .nav__menu {
+    display: grid;
+    grid-template-columns: auto auto auto;
+    grid-template-areas:
+      "a p1 b"
+      "c p2 d";
+    justify-content: center;
+    justify-items: center;
+    align-items: center;
+    column-gap: 0.55rem;
+    row-gap: 4px;
+    width: max-content;
+    max-width: 100%;
+    margin-inline: auto;
+  }
+
+  body.consult.consult-home .nav__consult:nth-child(1) { grid-area: a; }
+  body.consult.consult-home .nav__bar:nth-child(2) { grid-area: p1; }
+  body.consult.consult-home .nav__consult:nth-child(3) { grid-area: b; }
+  body.consult.consult-home .nav__bar:nth-child(4) { display: none; }
+  body.consult.consult-home .nav__consult:nth-child(5) { grid-area: c; }
+  body.consult.consult-home .nav__bar:nth-child(6) { grid-area: p2; }
+  body.consult.consult-home .nav__consult:nth-child(7) { grid-area: d; }
 }
 
 @media (max-width: 720px) {

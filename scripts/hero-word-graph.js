@@ -533,7 +533,7 @@
       const BRICK_W = 200;
       const BRICK_H = 69;
       const MORTAR = 6;
-      const holdPoint = new THREE.Vector3(0, 0.8, 6);
+      const holdPoint = new THREE.Vector3(0, 0.2, 0);
       const pull = document.getElementById("consultPull");
       const pullImg = document.getElementById("consultPullImg");
       const pullStands = document.getElementById("consultPullStands");
@@ -577,12 +577,7 @@
         pointer.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
         pointer.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
         if (openNode && Math.abs(event.clientX - openPointerX) > 18) aimMoved = true;
-        if (openNode && pull) {
-          const box = container.getBoundingClientRect();
-          const across = (event.clientX - box.left) / box.width;
-          const clamped = Math.max(0.16, Math.min(0.84, across));
-          pull.style.left = (clamped * 100) + "%";
-        }
+        if (openNode && pull) placePull(event.clientX);
       }
 
       const fuzz = document.getElementById("heroFuzz");
@@ -643,15 +638,28 @@
         return canvas.toDataURL("image/png");
       }
 
+      function placePull(clientX) {
+        if (!pull) return;
+        const box = container.getBoundingClientRect();
+        if (box.width < 1) return;
+        const half = Math.max(pull.offsetWidth, 1) / 2;
+        const margin = 10;
+        const minCenter = (half + margin) / box.width;
+        const maxCenter = 1 - minCenter;
+        const across = (clientX - box.left) / box.width;
+        const clamped = Math.max(minCenter, Math.min(maxCenter, across));
+        pull.style.left = (clamped * 100) + "%";
+      }
+
       function showPull(node) {
         if (!pull || !pullImg || !pullStands) return;
         pullImg.src = labelSrc(node);
         pullImg.alt = node.word;
         pullStands.textContent = node.stands;
-        pull.style.left = "50%";
         pull.classList.remove("is-pulling");
         pull.hidden = false;
         void pull.offsetWidth;
+        placePull(lastClientX);
         pull.classList.add("is-pulling");
       }
 
@@ -761,7 +769,7 @@
         openPointerX = lastClientX;
         snapEdges(node.index);
         showPull(node);
-        consultDistanceTarget = 46;
+        consultDistanceTarget = 34;
       }
 
       renderer.domElement.addEventListener("pointerup", event => {
