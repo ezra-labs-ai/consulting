@@ -358,7 +358,7 @@
         const material = new THREE.LineBasicMaterial({
           color: isCoral ? CORAL : grayColor,
           transparent: true,
-          opacity: isCoral ? 0.88 : index % 5 === 0 ? 0.32 : 0.18,
+          opacity: isCoral ? 0.98 : index % 5 === 0 ? 0.42 : 0.28,
           depthWrite: false
         });
 
@@ -375,7 +375,7 @@
           ghostMaterial = new THREE.LineBasicMaterial({
             color: CORAL,
             transparent: true,
-            opacity: 0.28,
+            opacity: 0.38,
             depthWrite: false
           });
           ghost = new THREE.Line(ghostGeometry, ghostMaterial);
@@ -869,7 +869,7 @@
           edge.line.visible = true;
           edge.material.opacity = edge.opacity;
           if (edge.ghost) edge.ghost.visible = true;
-          if (edge.ghostMaterial) edge.ghostMaterial.opacity = 0.28;
+          if (edge.ghostMaterial) edge.ghostMaterial.opacity = 0.38;
         });
         consultSlowed = false;
         motionScaleTarget = 1;
@@ -1153,7 +1153,7 @@
               new THREE.Vector3(node.labelWidth * fit * hover, nativeH * fit * hover, 1),
               0.25
             );
-            const wordOpacity = node.hovered ? 0.88 : 0.5;
+            const wordOpacity = node.hovered ? 0.88 : 0.6;
             node.label.material.opacity = wordOpacity * (1 - eased);
             return;
           }
@@ -1262,7 +1262,7 @@
             }
           }
 
-          const wordOpacity = node.hovered ? 0.88 : 0.5;
+          const wordOpacity = node.hovered ? 0.88 : 0.6;
           node.label.material.opacity = wordOpacity * (1 - eased);
         });
 
@@ -1280,7 +1280,7 @@
           if (edge.snapping) {
             edge.material.opacity = edge.opacity * fade;
             if (edge.ghostMaterial) {
-              edge.ghostMaterial.opacity = 0.28 * fade;
+              edge.ghostMaterial.opacity = 0.38 * fade;
               edge.ghost.visible = fade > 0.04;
             }
             if (edge.snap >= 1) {
@@ -1295,7 +1295,7 @@
               edge.material.opacity = edge.opacity * glow;
               if (edge.ghostMaterial) {
                 edge.ghostMaterial.color.setHex(CORAL);
-                edge.ghostMaterial.opacity = 0.16 * glow;
+                edge.ghostMaterial.opacity = 0.26 * glow;
                 edge.ghost.visible = true;
               }
             } else {
@@ -1311,7 +1311,7 @@
           } else {
             edge.material.opacity = edge.opacity * (1 - eased);
             if (edge.ghostMaterial) {
-              edge.ghostMaterial.opacity = 0.28 * (1 - eased);
+              edge.ghostMaterial.opacity = 0.38 * (1 - eased);
             }
           }
         });

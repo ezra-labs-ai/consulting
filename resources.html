@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resources — Ezra Labs AI</title>
+  <meta name="description" content="Resources — Ezra Labs AI" />
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+  <link rel="icon" href="assets/favi-dark.svg" type="image/svg+xml" />
+  <link rel="icon" href="assets/favi-dark.png" type="image/png" sizes="32x32" />
+  <link rel="stylesheet" href="stylesheets/fonts.css?v=23" />
+  <link rel="stylesheet" href="stylesheets/ezra.css?v=2" />
+  <link rel="stylesheet" href="stylesheets/join.css" />
+  <link rel="stylesheet" href="stylesheets/consulting.css?v=211" />
+  <link rel="alternate" type="text/plain" href="https://ezralabsai.dev/llms.txt" title="LLM brief" />
+  <link rel="llms-txt" type="text/plain" href="https://ezralabsai.dev/llms.txt" title="LLM brief" />
+</head>
+<body class="join consult consult-page">
+
+  <header class="site-header" id="siteHeader">
+    <div class="wrap nav">
+      <a class="brand" href="https://ezralabsai.dev/" aria-label="Ezra Labs home">
+        <img class="brand__img brand__img--header" src="assets/light-site-logo.png" alt="Ezra Labs AI" decoding="async" />
+      </a>
+      <nav class="nav__menu" id="siteMenu" aria-label="Menu">
+        <a class="nav__consult" href="/">Home</a>
+        <span class="nav__bar" aria-hidden="true">|</span>
+        <a class="nav__consult" href="/services">Services offered</a>
+        <span class="nav__bar" aria-hidden="true">|</span>
+        <a class="nav__consult" href="/who-we-are">About us</a>
+        <span class="nav__bar" aria-hidden="true">|</span>
+        <a class="nav__consult" href="/whats-possible">What's possible</a>
+        <span class="nav__bar" aria-hidden="true">|</span>
+        <a class="nav__consult" href="/resources" aria-current="page">Resources</a>
+      </nav>
+    </div>
+    <button type="button" class="nav-burger" id="navBurger" aria-expanded="false" aria-controls="siteMenu" aria-label="Menu">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="3" y1="6" x2="21" y2="6"></line>
+        <line x1="3" y1="12" x2="21" y2="12"></line>
+        <line x1="3" y1="18" x2="21" y2="18"></line>
+      </svg>
+    </button>
+    <button type="button" class="consult-coral-btn site-header__talk">Contact</button>
+  </header>
+
+  <main class="consult-services">
+    <article class="consult-services__intro">
+      <h1>Resources</h1>
+    </article>
+  </main>
+
+  <footer class="site-footer site-footer--minimal">
+    <div class="wrap">
+      <p class="site-footer__copy">© <span id="y"></span> Ezra Labs AI</p>
+      <nav class="site-footer__legal" aria-label="Site">
+        <a href="/privacy">Privacy</a>
+        <a href="/terms">Terms</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("y").textContent = String(new Date().getFullYear());
+    const header = document.getElementById("siteHeader");
+    const burger = document.getElementById("navBurger");
+    if (header && burger) {
+      burger.addEventListener("click", () => {
+        const open = header.classList.toggle("is-open");
+        burger.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+    }
+  </script>
+</body>
+</html>
