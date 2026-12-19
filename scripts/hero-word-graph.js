@@ -6,7 +6,6 @@
         { face: "Machine learning", stands: "patterns from examples" },
         { face: "LLM", stands: "large language model" },
         { face: "Skill", stands: "one ability you give it" },
-        { face: "Connector", stands: "joins a tool you have" },
         { face: "MCP", stands: "model context protocol" },
         { face: "API", stands: "application programming interface" },
         { face: "Fine-tuning", stands: "extra training on your examples" },
@@ -15,9 +14,35 @@
         { face: "Agent", stands: "takes several steps" },
         { face: "Context", stands: "what the model can see" },
         { face: "Token", stands: "a counted piece of text" },
-        { face: "Data", stands: "the records" },
-        { face: "Hallucination", stands: "a sure answer that is wrong" }
+        { face: "Hallucination", stands: "a sure answer that is wrong" },
+        { face: "Prompt", stands: "the words you give it" },
+        { face: "Eval", stands: "a test of the answer" }
       ];
+
+      const phoneStack = document.getElementById("consultStack");
+      if (phoneStack) {
+        WORDS.forEach(word => {
+          const card = document.createElement("button");
+          card.type = "button";
+          card.className = "consult-stack__card";
+          const face = document.createElement("span");
+          face.className = "consult-stack__face";
+          face.textContent = word.face;
+          const note = document.createElement("span");
+          note.className = "consult-stack__note";
+          note.hidden = true;
+          note.textContent = word.stands;
+          card.append(face, note);
+          card.addEventListener("click", () => {
+            const show = note.hidden;
+            phoneStack.querySelectorAll(".consult-stack__note").forEach(line => {
+              line.hidden = true;
+            });
+            note.hidden = !show;
+          });
+          phoneStack.appendChild(card);
+        });
+      }
 
       const container = document.getElementById("scene");
       if (!container || typeof THREE === "undefined") return;
@@ -52,6 +77,7 @@
       let motionScaleTarget = 1;
       let motionTime = 0;
       let blinkTime = 0;
+      let stackMode = false;
 
       function fitConsultCamera() {
         if (!container.classList.contains("consult-stage")) return;
@@ -533,6 +559,8 @@
       const BRICK_W = 200;
       const BRICK_H = 69;
       const MORTAR = 6;
+      const BRICK_FLOOR = 58;
+      let untangleTimers = [];
       const holdPoint = new THREE.Vector3(0, 0.2, 0);
       const pull = document.getElementById("consultPull");
       const pullImg = document.getElementById("consultPullImg");
@@ -667,23 +695,41 @@
         if (pull) pull.hidden = true;
       }
 
-      function courseSlotCount(course, cols) {
-        return course % 2 === 0 ? cols : Math.max(1, cols - 1);
+      function releasePull() {
+        if (openNode) {
+          openNode.opened = false;
+          openNode.pulling = false;
+          if (openNode.pullTimer) clearTimeout(openNode.pullTimer);
+          openNode = null;
+        }
+        aimMoved = false;
+        hidePull();
       }
 
-      function columnCount() {
-        const width = wall ? wall.clientWidth : 640;
-        return Math.max(2, Math.floor((width - 24) / (BRICK_W + MORTAR)));
+      const pullX = document.getElementById("consultPullX");
+      if (pullX) {
+        pullX.addEventListener("pointerdown", event => {
+          event.stopPropagation();
+          event.preventDefault();
+        });
+        pullX.addEventListener("click", event => {
+          event.stopPropagation();
+          event.preventDefault();
+          releasePull();
+        });
+      }
+
+      function courseSlotCount(course) {
+        return course % 2 === 0 ? 3 : 2;
       }
 
       function layBrick(useAim, aimClientX) {
-        const cols = columnCount();
         let course = 0;
-        while (wallCourses[course] && wallCourses[course].length >= courseSlotCount(course, cols)) {
+        while (wallCourses[course] && wallCourses[course].length >= courseSlotCount(course)) {
           course += 1;
         }
         if (!wallCourses[course]) wallCourses[course] = [];
-        const count = courseSlotCount(course, cols);
+        const count = courseSlotCount(course);
         const taken = new Set(wallCourses[course]);
         const open = [];
         for (let i = 0; i < count; i++) {
@@ -706,7 +752,7 @@
         const origin = ((wall ? wall.clientWidth : rowWidth) - rowWidth) / 2;
         return {
           left: origin + slot * (BRICK_W + MORTAR),
-          bottom: 12 + course * (BRICK_H + MORTAR)
+          bottom: BRICK_FLOOR + course * (BRICK_H + MORTAR)
         };
       }
 
@@ -732,7 +778,8 @@
         block.style.left = spot.left + "px";
         block.style.bottom = spot.bottom + "px";
         block.setAttribute("aria-label", node.word + ". " + node.stands);
-        block.addEventListener("pointerenter", () => {
+        block.addEventListener("click", event => {
+          event.stopPropagation();
           if (!brickTip) return;
           brickTip.textContent = node.stands;
           brickTip.hidden = false;
@@ -743,13 +790,163 @@
           if (brickTip) brickTip.hidden = true;
         });
         wall.appendChild(block);
+        notePlaced();
+      }
+
+      function clearUntangleTimers() {
+        untangleTimers.forEach(id => clearTimeout(id));
+        untangleTimers = [];
+      }
+
+      function untangleAll() {
+        const cloud = document.querySelector(".consult-card--cloud");
+        if (cloud && window.matchMedia("(max-width: 800px)").matches) {
+          nodes.forEach(node => {
+            if (node.placed) return;
+            node.placed = true;
+            node.label.visible = false;
+            putPhoneCard(node.word, false);
+          });
+          cloud.classList.remove("is-stacking");
+          cloud.classList.add("is-listed");
+          revealUntangle();
+          return;
+        }
+        revealUntangle();
+        clearUntangleTimers();
+        consultSlowed = true;
+        motionScaleTarget = 0.1;
+        hidePull();
+        if (openNode) {
+          openNode.opened = false;
+          openNode.pulling = false;
+          openNode = null;
+        }
+        nodes.filter(node => !node.placed).forEach((node, i) => {
+          const id = setTimeout(() => {
+            if (node.placed) return;
+            aimMoved = false;
+            snapEdges(node.index);
+            placeBlock(node);
+          }, i * 45);
+          untangleTimers.push(id);
+        });
+      }
+
+      function retangle() {
+        const cloud = document.querySelector(".consult-card--cloud");
+        if (cloud) {
+          cloud.classList.remove("is-listed");
+          cloud.classList.remove("is-stacking");
+        }
+        document.querySelectorAll(".consult-stack__card").forEach(card => {
+          card.classList.remove("is-in");
+          card.classList.remove("is-base");
+          const note = card.querySelector(".consult-stack__note");
+          if (note) note.hidden = true;
+        });
+        clearUntangleTimers();
+        if (wall) wall.querySelectorAll(".consult-brick").forEach(block => block.remove());
+        wallCourses.length = 0;
+        if (brickTip) brickTip.hidden = true;
+        hidePull();
+        openNode = null;
+        clickable.length = 0;
+        nodes.forEach(node => {
+          node.placed = false;
+          node.opened = false;
+          node.pulling = false;
+          if (node.pullTimer) clearTimeout(node.pullTimer);
+          node.label.visible = true;
+          node.label.material.map = node.normalTexture;
+          node.label.material.needsUpdate = true;
+          clickable.push(node.label);
+        });
+        edges.forEach(edge => {
+          edge.gone = false;
+          edge.snapping = false;
+          edge.snap = 0;
+          edge.line.visible = true;
+          edge.material.opacity = edge.opacity;
+          if (edge.ghost) edge.ghost.visible = true;
+          if (edge.ghostMaterial) edge.ghostMaterial.opacity = 0.28;
+        });
+        consultSlowed = false;
+        motionScaleTarget = 1;
+        consultDistanceTarget = 28;
+        pulled = 0;
+      }
+
+      const untangleButton = document.getElementById("consultUntangle");
+      const retangleButton = document.getElementById("consultRetangle");
+      if (untangleButton) untangleButton.addEventListener("click", untangleAll);
+      if (retangleButton) retangleButton.addEventListener("click", retangle);
+
+      function revealUntangle() {
+        const bar = document.getElementById("consultUntangleBar");
+        if (!bar || bar.classList.contains("is-ready")) return;
+        bar.classList.add("is-ready");
+        const actions = bar.querySelector(".consult-untangle__actions");
+        if (actions) actions.removeAttribute("aria-hidden");
+      }
+
+      let pulled = 0;
+
+      function notePlaced() {
+        pulled += 1;
+        if (pulled >= 2) revealUntangle();
+      }
+
+      const prompt = document.getElementById("consultPrompt");
+      if (prompt) {
+        prompt.addEventListener("click", () => {
+          if (window.matchMedia("(max-width: 800px)").matches) return;
+          untangleAll();
+        });
+      }
+
+      function phoneCard(word) {
+        const stack = document.getElementById("consultStack");
+        if (!stack) return null;
+        return [...stack.querySelectorAll(".consult-stack__card")].find(item => item.querySelector(".consult-stack__face").textContent === word) || null;
+      }
+
+      function putPhoneCard(word, openNote) {
+        const stack = document.getElementById("consultStack");
+        const card = phoneCard(word);
+        if (!stack || !card || card.classList.contains("is-in")) return;
+        const hasBase = stack.querySelector(".consult-stack__card.is-in");
+        card.classList.add("is-in");
+        if (!hasBase) card.classList.add("is-base");
+        const note = card.querySelector(".consult-stack__note");
+        if (note) note.hidden = !openNote;
+        stack.appendChild(card);
+      }
+
+      function showPhoneStack(node) {
+        const cloud = document.querySelector(".consult-card--cloud");
+        if (!cloud || !node || node.placed) return;
+        cloud.classList.add("is-stacking");
+        hidePull();
+        node.placed = true;
+        node.opened = false;
+        node.label.visible = false;
+        const hit = clickable.indexOf(node.label);
+        if (hit >= 0) clickable.splice(hit, 1);
+        snapEdges(node.index);
+        putPhoneCard(node.word, true);
+        notePlaced();
       }
 
       function onConsultPick(node) {
+        if (node && window.matchMedia("(max-width: 800px)").matches) {
+          showPhoneStack(node);
+          return;
+        }
         if (!consultSlowed) {
           consultSlowed = true;
           motionScaleTarget = 0.1;
-          return;
+          if (!node) return;
         }
         if (node && node.placed) return;
         if (openNode && (!node || node === openNode)) {
@@ -901,13 +1098,31 @@
           eased = smoothstep(transition);
         }
 
+        const squished = false;
+        if (squished !== stackMode) {
+          stackMode = squished;
+          if (!stackMode) fitConsultCamera();
+        }
+        edgeGroup.visible = !squished;
+        particleGroup.visible = !squished;
+        cage.visible = !squished;
+        if (squished) {
+          controls.autoRotate = false;
+          graph.rotation.set(0, 0, 0);
+          graph.scale.set(1, 1, 1);
+        } else if (onConsult && !transitionStarted) {
+          controls.autoRotate = true;
+        }
+
         const spin = onConsult ? motionScale : 1;
         const yaw = onConsult ? 0.0005 : 0.00125;
-        graph.rotation.y += (transitionStarted ? 0.0004 : yaw) * spin;
-        graph.rotation.x =
-          Math.sin(time * 0.34) * (onConsult ? 0.026 : 0.065) * (1 - eased);
-        graph.rotation.z =
-          Math.cos(time * 0.27) * (onConsult ? 0.018 : 0.045) * (1 - eased);
+        if (!squished) {
+          graph.rotation.y += (transitionStarted ? 0.0004 : yaw) * spin;
+          graph.rotation.x =
+            Math.sin(time * 0.34) * (onConsult ? 0.026 : 0.065) * (1 - eased);
+          graph.rotation.z =
+            Math.cos(time * 0.27) * (onConsult ? 0.018 : 0.045) * (1 - eased);
+        }
 
         const globalJolt =
           !transitionStarted && Math.sin(time * 8.2) > 0.985
@@ -921,6 +1136,27 @@
           }
           node.label.visible = true;
           const phase = node.phase;
+
+          if (squished && !node.opened) {
+            const count = nodes.length;
+            const span = 20;
+            const peek = 0.4;
+            const cardH = span / (1 + (count - 1) * peek);
+            const step = cardH * peek;
+            const y = 12.4 - cardH / 2 - index * step;
+            node.current.set(0, y, index * 0.04);
+            node.label.position.copy(node.current);
+            const nativeH = node.labelWidth * 0.344;
+            const fit = cardH / nativeH;
+            const hover = node.hovered ? 1.06 : 1;
+            node.label.scale.lerp(
+              new THREE.Vector3(node.labelWidth * fit * hover, nativeH * fit * hover, 1),
+              0.25
+            );
+            const wordOpacity = node.hovered ? 0.88 : 0.5;
+            node.label.material.opacity = wordOpacity * (1 - eased);
+            return;
+          }
 
           const drift = onConsult ? 0.4 : 1;
           const targetX =
@@ -1026,7 +1262,8 @@
             }
           }
 
-          node.label.material.opacity = 0.88 * (1 - eased);
+          const wordOpacity = node.hovered ? 0.88 : 0.5;
+          node.label.material.opacity = wordOpacity * (1 - eased);
         });
 
         const drawEdges = frame % 2 === 0 || transitionStarted;

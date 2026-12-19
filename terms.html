@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="stylesheets/ezra.css?v=2" />
   <link rel="stylesheet" href="stylesheets/join.css" />
   <link rel="stylesheet" href="stylesheets/legal.css" />
-  <link rel="stylesheet" href="stylesheets/consulting.css?v=62" />
+  <link rel="stylesheet" href="stylesheets/consulting.css?v=198" />
 </head>
 <body class="join consult legal">
 
@@ -21,7 +21,7 @@
       <a class="brand" href="https://ezralabsai.dev/" aria-label="Ezra Labs home">
         <img class="brand__img brand__img--header" src="assets/light-site-logo.png" alt="Ezra Labs AI" decoding="async" />
       </a>
-      <nav class="nav__menu" aria-label="Menu">
+      <nav class="nav__menu" id="siteMenu" aria-label="Menu">
         <a class="nav__consult" href="https://ezralabsai.dev/">Home</a>
         <span class="nav__bar" aria-hidden="true">|</span>
         <a class="nav__consult" href="/">Services</a>
@@ -31,6 +31,13 @@
         <a class="nav__consult" href="https://agent-skillz.dev/">Fun</a>
       </nav>
     </div>
+    <button type="button" class="nav-burger" id="navBurger" aria-expanded="false" aria-controls="siteMenu" aria-label="Menu">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="3" y1="6" x2="21" y2="6"></line>
+        <line x1="3" y1="12" x2="21" y2="12"></line>
+        <line x1="3" y1="18" x2="21" y2="18"></line>
+      </svg>
+    </button>
   </header>
 
   <main>
@@ -82,6 +89,14 @@
 
   <script>
     document.getElementById("y").textContent = String(new Date().getFullYear());
+    const header = document.getElementById("siteHeader");
+    const burger = document.getElementById("navBurger");
+    if (header && burger) {
+      burger.addEventListener("click", () => {
+        const open = header.classList.toggle("is-open");
+        burger.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+    }
   </script>
 </body>
 </html>
