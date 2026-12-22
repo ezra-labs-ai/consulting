@@ -49,7 +49,7 @@ Labels float: the label starts inside the box and rises on focus or input. Each 
 | | `worker/` | The Cloudflare Worker, D1 schema, and Wrangler config |
 | | `CONTACT.md` | This record |
 
-The nav is **Home | Services offered | About us | Contact | Resources**. What's possible is off the nav. `whats-possible.html` stays in the tree.
+The nav is **Home | Services offered | About us | Contact**. Resources and What's possible are off the nav. `resources.html` and `whats-possible.html` stay in the tree.
 
 ## Worker
 
