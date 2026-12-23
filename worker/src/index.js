@@ -12,12 +12,12 @@ const SERVICES = new Set([
 
 const SERVICE_LABEL = {
   general: "Not sure yet / General inquiry",
-  "full-ai-integration": "Full AI Integration",
-  "one-on-one-sessions": "One-on-One Sessions",
-  "team-training": "Team Training",
-  "setup-and-custom-tooling": "Setup and Custom Tooling",
-  "ai-agent-intervention": "AI Agent Intervention",
-  "second-opinion": "Second Opinion"
+  "full-ai-integration": "Full AI integration",
+  "one-on-one-sessions": "One-on-one sessions",
+  "team-training": "Team training",
+  "setup-and-custom-tooling": "Setup and custom tooling",
+  "ai-agent-intervention": "AI agent intervention",
+  "second-opinion": "Second opinion"
 };
 
 function corsHeaders(origin, allowed) {

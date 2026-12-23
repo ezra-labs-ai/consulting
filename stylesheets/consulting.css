@@ -732,6 +732,15 @@ body.join.consult main {
     display: none !important;
   }
 
+  /* Mobile stack: let each tucked card's word peek fully above the card in front */
+  .consult-stack__card {
+    margin-top: -1.2rem;
+  }
+
+  .consult-stack__face {
+    font-weight: 600;
+  }
+
   .consult-lede-grid {
     order: 3;
     width: 100%;
@@ -1053,8 +1062,8 @@ body.join.consult.consult-page main.consult-services {
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  margin-top: 2.6rem;
-  padding-top: 2.2rem;
+  margin-top: 1.9rem;
+  padding-top: 1.75rem;
   border-top: 2px solid #b5b5b5;
   scroll-margin-top: calc(var(--header-h) + 16px);
 }
@@ -1373,3 +1382,86 @@ body.join.consult.consult-page main.consult-contact {
   }
 }
 
+
+/* About us: tiered horizontal team entries (no card outlines) */
+.consult-people--row {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem 3rem;
+  margin-top: 1.1rem;
+}
+
+.consult-people--row .consult-person {
+  flex-direction: row;
+  align-items: center;
+  gap: 1.1rem;
+  text-align: left;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  padding: 0;
+}
+
+.consult-people--row .consult-person__photo {
+  flex: 0 0 auto;
+  width: 5.75rem;
+  height: 5.75rem;
+}
+
+.consult-people--row .consult-person__text {
+  min-width: 0;
+}
+
+.consult-people--row .consult-person h3 {
+  margin: 0 0 0.3rem;
+}
+
+.consult-people__label {
+  margin: 2.25rem 0 0;
+  color: #262626;
+  font-family: "Russo One", system-ui, sans-serif;
+  font-weight: 400;
+  font-size: 1.25rem;
+  line-height: 1.2;
+}
+
+.consult-people--staff {
+  margin-top: 1.1rem;
+}
+
+.consult-people--staff .consult-person__photo {
+  width: 5.25rem;
+  height: 5.25rem;
+}
+
+@media (max-width: 760px) {
+  .consult-people--row {
+    grid-template-columns: 1fr;
+    gap: 1.6rem;
+  }
+
+  .consult-people--row .consult-person {
+    gap: 0.95rem;
+    padding: 0;
+  }
+
+  .consult-people--row .consult-person__photo,
+  .consult-people--staff .consult-person__photo {
+    width: 4.5rem;
+    height: 4.5rem;
+  }
+
+  .consult-people__label {
+    margin-top: 1.75rem;
+  }
+}
+
+/* About us: tighter space above the divider between What we do and Who we are */
+#who-we-are.consult-service {
+  margin-top: 0.7rem;
+}
+
+@media (max-width: 760px) {
+  #who-we-are.consult-service {
+    margin-top: 0.55rem;
+  }
+}
