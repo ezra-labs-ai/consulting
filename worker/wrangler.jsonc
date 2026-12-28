@@ -15,7 +15,7 @@
   "vars": {
     "CONTACT_TO": "contact@ezralabsai.dev",
     "PROTON_SMTP_USER": "contact@ezralabsai.dev",
-    "SITE_ORIGIN": "https://consulting.ezralabsai.dev"
+    "SITE_ORIGIN": "https://services.ezralabsai.dev"
   },
   "d1_databases": [
     {

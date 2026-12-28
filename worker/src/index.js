@@ -25,8 +25,9 @@ function corsHeaders(origin, allowed) {
     "Access-Control-Allow-Methods": "POST, OPTIONS",
     "Access-Control-Allow-Headers": "Content-Type, Accept"
   };
-  if (origin === allowed) {
-    headers["Access-Control-Allow-Origin"] = allowed;
+  const allowedOrigins = new Set([allowed, "https://consulting.ezralabsai.dev", "https://services.ezralabsai.dev"]);
+  if (allowedOrigins.has(origin)) {
+    headers["Access-Control-Allow-Origin"] = origin;
   }
   return headers;
 }
@@ -83,7 +84,7 @@ function json(data, status, headers) {
 export default {
   async fetch(request, env) {
     const origin = request.headers.get("Origin") || "";
-    const site = env.SITE_ORIGIN || "https://consulting.ezralabsai.dev";
+    const site = env.SITE_ORIGIN || "https://services.ezralabsai.dev";
     const cors = corsHeaders(origin, site);
 
     if (request.method === "OPTIONS") {
