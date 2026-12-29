@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="stylesheets/fonts.css?v=23" />
   <link rel="stylesheet" href="stylesheets/ezra.css?v=2" />
   <link rel="stylesheet" href="stylesheets/join.css" />
-  <link rel="stylesheet" href="stylesheets/consulting.css?v=216" />
+  <link rel="stylesheet" href="stylesheets/consulting.css?v=218" />
   <link rel="alternate" type="text/plain" href="https://ezralabsai.dev/llms.txt" title="LLM brief" />
   <link rel="llms-txt" type="text/plain" href="https://ezralabsai.dev/llms.txt" title="LLM brief" />
 </head>
@@ -45,9 +45,17 @@
     <div class="consult-contact__grid">
       <section class="consult-contact__info">
         <h1>Contact</h1>
-        <p><a href="mailto:contact@ezralabsai.dev">contact@ezralabsai.dev</a></p>
-        <p>Greater Houston / remote</p>
-        <div class="consult-contact__visual" aria-hidden="true"></div>
+        <p class="consult-contact__line">
+          <span class="consult-contact__label">Email</span>
+          <a href="mailto:contact@ezralabsai.dev">contact@ezralabsai.dev</a>
+        </p>
+        <p class="consult-contact__line">
+          <span class="consult-contact__label">Call or text</span>
+          <a href="tel:3462970278">346.297.0278</a>
+        </p>
+        <div class="consult-contact__visual" aria-hidden="true">
+          <canvas class="join-fourier"></canvas>
+        </div>
       </section>
 
       <section class="consult-contact__card">
@@ -113,5 +121,6 @@
     }
   </script>
   <script src="scripts/contact.js?v=1"></script>
+  <script src="scripts/join-fourier.js?v=1"></script>
 </body>
 </html>
