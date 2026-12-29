@@ -1577,3 +1577,70 @@ body.consult .site-footer .site-footer__linkedin-icon {
 .consult-contact__visual:empty {
   display: none;
 }
+
+/* Footer: LinkedIn, YouTube, and TikTok together */
+body.consult .site-footer .site-footer__social {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+body.consult .site-footer .site-footer__social a {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 0;
+  line-height: 0;
+}
+
+body.consult .site-footer .site-footer__social + .site-footer__legal {
+  margin-left: 0.25rem;
+}
+
+body.consult .site-footer .site-footer__social img {
+  display: block;
+}
+
+body.consult .site-footer .site-footer__youtube img {
+  width: 26px;
+  height: auto;
+}
+
+body.consult .site-footer .site-footer__tiktok img {
+  width: auto;
+  height: 21px;
+}
+
+body.consult .site-footer .site-footer__social a:hover {
+  opacity: 0.75;
+}
+
+body.consult .site-footer .site-footer__social a:focus-visible {
+  outline: 2px solid #262626;
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+body.consult.legal .site-footer .site-footer__social a:focus-visible {
+  outline-color: #ffffff;
+}
+
+@media (max-width: 520px) {
+  body.consult .site-footer.site-footer--minimal .wrap {
+    gap: 0.6rem;
+  }
+
+  body.consult .site-footer .site-footer__social {
+    gap: 0.65rem;
+  }
+
+  body.consult .site-footer .site-footer__social + .site-footer__legal {
+    gap: 0.9rem;
+    margin-left: 0.3rem;
+  }
+
+  body.consult .site-footer--minimal .site-footer__copy {
+    font-size: 0.75rem;
+  }
+}
