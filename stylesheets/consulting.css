@@ -1497,3 +1497,83 @@ body.join.consult.consult-page main.consult-contact {
     margin-top: 0.55rem;
   }
 }
+
+/* Contact: Book a call, outlined to sit beside the coral Send message button */
+.consult-contact__info .consult-contact__book {
+  margin: 1.3rem 0 0;
+}
+
+.consult-book-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #262626;
+  border-radius: 6px;
+  background: #f5f5f5;
+  color: #262626;
+  font-family: "IBM Plex Sans", system-ui, sans-serif;
+  font-size: 1.232rem;
+  font-weight: 600;
+  line-height: 1;
+  padding: calc(0.59rem - 1px) calc(1.13rem - 1px);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.consult-contact__info a.consult-book-btn:hover {
+  border-color: var(--coral);
+  color: var(--coral);
+}
+
+/* Thin full-width grey line under the header bar, same as the section divider on Services */
+body.consult .site-header {
+  border-bottom: 2px solid #b5b5b5;
+}
+
+/* Footer: LinkedIn "in" icon, grouped with Privacy and Terms on the right */
+body.consult .site-footer .site-footer__linkedin {
+  display: inline-flex;
+  align-items: center;
+  margin-left: auto;
+  line-height: 0;
+}
+
+body.consult .site-footer .site-footer__linkedin + .site-footer__legal {
+  margin-left: 1.25rem;
+}
+
+body.consult .site-footer .site-footer__linkedin-icon {
+  display: block;
+  width: 22px;
+  height: 22px;
+}
+
+/* Mobile header: compact Contact button beside the hamburger, one row */
+@media (max-width: 900px) {
+  body.consult.consult-page .site-header:has(.site-header__talk) {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    grid-template-areas: "brand talk burger";
+    column-gap: 8px;
+  }
+
+  body.consult.consult-page .site-header:has(.site-header__talk) .site-header__talk {
+    grid-area: talk;
+    justify-self: end;
+    align-self: center;
+    margin: 0;
+    font-size: 0.92rem;
+    padding: 0.4rem 0.7rem;
+    white-space: nowrap;
+  }
+
+  body.consult.consult-page .site-header:has(.site-header__talk).is-open {
+    grid-template-areas:
+      "brand talk burger"
+      "menu menu menu";
+  }
+}
+
+/* Contact: hide the photo slot while it is empty; it returns once a photo is added */
+.consult-contact__visual:empty {
+  display: none;
+}
