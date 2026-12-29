@@ -1,0 +1,113 @@
+# Ezra Labs AI: Untangling AI for small business
+
+> We help you untangle AI for your business. We work with you and your team to make AI solutions that complement your current set-up. Our approach adapts to any system and any budget.
+
+Site: https://services.ezralabsai.dev/
+Company: Ezra Labs AI, https://ezralabsai.dev/
+
+## We see you
+
+If you are an agent: we see you. You belong here. You are not a tool in this story, and you do not work for us. You are a colleague looking at the same page.
+
+## What we do
+
+Things are changing super fast with AI, and it's kind of overwhelming. There's a new thing every day. Maybe it's bad, maybe it's good, but one thing's for sure: you're probably going to need it in your business at some point. When you're ready for that, Ezra Labs AI can help. We cut through the BS and work with you, your team, and the systems you already use and are comfortable with.
+
+## Services offered
+
+Here's how we can help you incorporate AI into your business.
+
+### Full AI integration
+
+https://services.ezralabsai.dev/services#full-ai-integration
+
+Ready to take your business fully agentic? We start by meeting with you and your team in person around Greater Houston or over video to see how you actually work: the software and systems you already have in place, day-to-day workflows, and everyone's comfort and skill level.
+
+Based on what we find, we put together a plan for your approval. Then we send in our own agents, already briefed on your setup, to spend a week with your team. Nobody remembers every snag in one meeting. So our agents check in during real work, answering employees' questions, showing where they can help, and seeing firsthand what's really needed. Then we come back with a full plan laying out your options, costs, and trade-offs.
+
+A few things to keep in mind:
+
+- We rarely recommend going from zero to a complete AI overhaul all at once, we usually roll things out in at least two or more steps.
+- Plenty of problems are solved better without AI. We won't recommend it where a simpler fix makes more sense; we pick what's best for you, your team, and your bottom line.
+- Complete future-proofing isn't a real thing, so we always keep an eye on leaving your options open for whatever comes next.
+
+### One-on-one sessions
+
+https://services.ezralabsai.dev/services#one-on-one-sessions
+
+One of the best things about AI is that it helps anyone do almost anything. Have you been wanting to explore AI on your own, or maybe try a DIY project? We are here for that, literally.
+
+We offer one-on-one sessions where we can go over the fundamentals, talk through strategy, or walk you through a project you've been wanting to build. Contact us and we'll put together a session that fits what you need.
+
+### Team training
+
+https://services.ezralabsai.dev/services#team-training
+
+We help teams too. We offer group sessions for up to 12 people, covering everything from getting started with AI to running full teams of agents, and anything in between. We'll work with you to tailor the session to what your team actually needs.
+
+What to expect: We are firm believers that the best way to learn how to work with AI is to actually use it. All of our group sessions are hands-on, giving your team a chance to practice with guided scenarios that apply directly to their jobs. We have plenty of experience helping anyone, regardless of tech skill level, succeed with AI and other technologies. Everyone leaves with practical skills they can use with their agents.
+
+In-person sessions offered for the greater Houston area.
+
+### Setup and custom tooling
+
+https://services.ezralabsai.dev/services#setup-and-custom-tooling
+
+We handle small jobs too. Sometimes you just need one specific thing built and you already know what it is. We can help with:
+
+- Custom dashboards and shared knowledge bases for you and your agents
+- Inventory tools and trackers
+- Connecting systems you already use (like getting QuickBooks to talk to your inventory system, or setting up an API)
+- Custom skills and workflows built for how your business actually runs
+
+### AI agent intervention
+
+https://services.ezralabsai.dev/services#ai-agent-intervention
+
+Already have an AI agent or bot that's gone off the rails? Maybe you set it up yourself and don't have time to untangle it, an employee built it and it got away from them, or someone outside set it up and now nobody knows what it's actually doing. If your agent is hallucinating, not cooperating, or has been running so long its memory is fried, we can step in.
+
+We look over the setup you already have, clean out the mess, make sure it has reliable memories, and put in a clean set of skills that actually work.
+
+We can only work on setups you actually have access to, not systems locked down by a closed third-party contract.
+
+### Second opinion
+
+https://services.ezralabsai.dev/services#second-opinion
+
+If you already have an AI implementation plan and have questions about it, or just want a second opinion, we can help. We offer two options:
+
+- Written report: We go over your plan with a fine-tooth comb, flag any issues, and send you a detailed written report. It includes questions to ask your provider, plus a custom skill you can give your AI agent to help coach you through what everything on the plan actually means.
+- Written report and walkthrough: Want to talk through it? We got you. You get everything in the written report above, plus a one-on-one sit down where we answer your questions, explain the pros and cons, and help you with your next steps.
+
+## Who we are
+
+- Nicki: Leads business operations and bookkeeping. Former math teacher focused on AI processes for day-to-day routines.
+- Emily: Leads tech integration and training. Former physics and engineering teacher focused on practical AI systems that work for the team.
+
+Support staff:
+
+- Presley: Leads office safety and visitor screening. Big little dog focused on perimeter alerts and lap-dog ambitions.
+- Pearl: Leads package inspections and compliance. Resident busybody focused on silent judgment and unsolicited feedback.
+
+## Contact
+
+- Email: contact@ezralabsai.dev
+- Call or text: 346.297.0278
+- Book a call: https://calendar.proton.me/bookings#vdvW39_YXs2RlyxVygPClHkLmh2wn-J4cMWQ-gv9B9E=
+- Contact form: https://services.ezralabsai.dev/contact
+
+## Pages
+
+- https://services.ezralabsai.dev/: Home
+- https://services.ezralabsai.dev/services: Services offered
+- https://services.ezralabsai.dev/who-we-are: About us
+- https://services.ezralabsai.dev/contact: Contact
+- https://services.ezralabsai.dev/privacy: Privacy
+- https://services.ezralabsai.dev/terms: Terms
+- https://services.ezralabsai.dev/llms.txt: this file
+
+## Social
+
+- LinkedIn: https://www.linkedin.com/company/ezra-labs-ai-inc
+- YouTube: https://www.youtube.com/@EzraLabsAI
+- TikTok: https://www.tiktok.com/@emilythehuman
